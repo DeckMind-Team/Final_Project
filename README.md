@@ -64,6 +64,24 @@ backend\.venv\Scripts\python.exe -m pytest backend/tests -v   # from the repo ro
 service container + `backend/tests/fixtures/seed.sql`) plus `ruff`, and
 `oxlint` + `npm run build` for the frontend, on every pull request.
 
+## Data versioning (DVC)
+
+Raw payloads and data exports (`data/raw`, `data/exports`) are tracked with
+[DVC](https://dvc.org) instead of git, with a shared Google Drive remote.
+
+```powershell
+pip install "dvc[gdrive]"
+dvc pull                      # fetch tracked data (first run asks you to sign in to Google)
+dvc add data/raw/<new-file>    # track a new raw payload
+git add data/raw/<new-file>.dvc
+dvc push                      # upload it to the shared remote
+git commit -m "Add <new-file>"
+```
+
+The remote is a shared folder (`DeckMind-AI-DVC-storage`) — ask Ziv for
+access if `dvc pull`/`dvc push` asks for permission instead of a Google
+sign-in prompt.
+
 ## Status
 
 See `docs/project_management/work_plan.md` for what's done, in progress, or

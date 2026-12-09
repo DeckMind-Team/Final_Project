@@ -9,11 +9,11 @@ The interim report is due Jan 14, 2027; each of us owns about 60 hours of work a
 
 Roles follow the three-person split in `Final_Project_Guidelines_2026` (slide 14), matched to what each of us already does on DeckMind AI. Roles are not silos: everyone reviews the whole report and must be able to explain every section at the review.
 
-| Member | Guideline role | Owns in the report (main body) | Est. pages | Est. effort |
-| --- | --- | --- | --- | --- |
-| Reut | Student A – Algorithm / Analytics | §2 literature (ML papers), §3 technical metrics, §5 model selection, §6 evaluation plan, §7 explainability | \~6 | \~62 h |
-| David | Student B – Database & Data Collection | §2 existing YGO tools, §3 use case + KPIs, §4 data (all), §7 fairness + privacy, data appendices | \~6 | \~60 h |
-| Ziv | Student C – Coordination, Integration & Reports | §1 executive summary, §5 architecture + design decisions + resources, §8 engineering, §9 Gantt + risks, report editing, thin web slice | \~5 + editing | \~60 h |
+| Member | Guideline role                                  | Owns in the report (main body)                                                                                                         | Est. pages    | Est. effort |
+| ------ | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ----------- |
+| Reut   | Student A – Algorithm / Analytics               | §2 literature (ML papers), §3 technical metrics, §5 model selection, §6 evaluation plan, §7 explainability                             | \~6           | \~62 h      |
+| David  | Student B – Database & Data Collection          | §2 existing YGO tools, §3 use case + KPIs, §4 data (all), §7 fairness + privacy, data appendices                                       | \~6           | \~60 h      |
+| Ziv    | Student C – Coordination, Integration & Reports | §1 executive summary, §5 architecture + design decisions + resources, §8 engineering, §9 Gantt + risks, report editing, thin web slice | \~5 + editing | \~60 h      |
 
 Why this split is even: Reut carries the hardest technical work (new experiments) but writes fewer standalone pages; David carries the largest data workload (new collection, EDA v2); Ziv carries the integration code, the architecture chapter and all editing, which is spread across every week.
 
@@ -201,9 +201,9 @@ Ziv runs the schedule and advisor contact, sets up the engineering base, builds 
 **Phase 1 – coordinate and set up (30 Nov – 6 Dec, \~14 h)**
 
 1. 30 Nov kickoff: agree this plan. By 2 Dec, share the report template: §1–§9 headings with owners and page budgets, appendices list, figure and citation style (APA, as in the research summary), English throughout. **[Done — `Interim_Report_Template.md` committed 3 Dec with §1–§9 headings and owners, page budgets, an APA/English conventions note, and appendices A–E; the kickoff meeting itself is not verifiable from the repo.]**
-2. Email the advisor the open questions (training with the community corpus; time split; KPIs expected) and book two meetings: one in the week of 6 Dec, one around 4–6 Jan with draft v1. **[Not verifiable from the repo — no email, calendar entry, or meeting note exists in the repository; cannot confirm or deny this happened.]**
-3. Start a feedback log: date, feedback, our action, where it is answered in the report. **[Not started — no feedback-log file exists anywhere in the repository.]**
-4. Repo: confirm the layout from the architecture doc (backend, ml, etl, web, db, docs), PR + one review on main, `.env.example` with no secrets, DVC with a shared remote for data exports and raw payloads. **[Partial — the repo now has `backend/`, `ml/`, `etl/`, `web/`, `db/`, and `docs/` matching the architecture doc's layout, plus a root `README.md` and a root `.env.example` with no secrets. Still missing: git history (`git log`) shows commits pushed straight to `main`, no feature branches or PRs, so the PR+review workflow is not in place; no DVC files (`.dvc`, `dvc.yaml`) or remote config exist yet.]**
+2. Email the advisor the open questions (training with the community corpus; time split; KPIs expected) and book two meetings: one in the week of 6 Dec, one around 4–6 Jan with draft v1. **[Done — the advisor responded and gave the team a free hand on all three open questions; he is unavailable for further scheduled check-ins, so the week-of-6-Dec and 4–6 Jan meetings are not happening and the team proceeds on its own judgement instead.]**
+3. Start a feedback log: date, feedback, our action, where it is answered in the report. **[Done — `docs/project_management/feedback_log.md` now has a dated entry recording the advisor's free-hand response and the team's action.]**
+4. Repo: confirm the layout from the architecture doc (backend, ml, etl, web, db, docs), PR + one review on main, `.env.example` with no secrets, DVC with a shared remote for data exports and raw payloads. **[Partial — the repo now has `backend/`, `ml/`, `etl/`, `web/`, `db/`, and `docs/` matching the architecture doc's layout, plus a root `README.md` and a root `.env.example` with no secrets. DVC is now set up (`dvc init`, `.dvc/config` points at a shared Google Drive remote, `data/raw`/`data/exports` usage documented in the README) — 9 Dec. Still missing: git history (`git log`) shows commits pushed straight to `main`, no feature branches or PRs, so the PR+review workflow is still not in place.]**
 5. 3 Dec: one-hour database handover to David. **[Partial — `etl/README.md` (written 3 Dec, matching the target date) is handover documentation for David: source-approval steps, load order, and verification queries. Whether the live one-hour session itself took place is not verifiable from the repo.]**
 
 **Phase 2 – thin web slice (7 – 13 Dec, \~14 h)**
@@ -218,7 +218,7 @@ Ziv runs the schedule and advisor contact, sets up the engineering base, builds 
 1. §5 architecture (\~2 pages): redraw the diagram as it runs now (sources → raw payloads → validation → PostgreSQL → training → model files → API → web), with the planned parts marked. **[Not started — the only architecture diagram in the repo (`docs/architecture/DeckMind_AI_Architecture.md`, dated 4 Nov 2026) still shows the target system, not the pipeline as it actually runs. Its "Repository layout" section was updated to match the real repo structure as part of this reorg, but the architecture diagram itself has not been redrawn.]**
 2. §5 design decisions: trade-off tables for PostgreSQL + pgvector vs. MongoDB vs. a graph database; FastAPI vs. Django vs. Node; one service vs. a separate ML service; React vs. Streamlit. **[Partial — the existing architecture doc already has a design-decision table (DB choice, one backend vs. separate ML service), but it predates this plan (4 Nov 2026), is not in report form, and has no FastAPI vs. Django vs. Node or React vs. Streamlit comparison.]**
 3. §5 resources: machines used, Reut's training times, slice latency, hosting cost options for the demo. **[Not started — no machine specs, training times, latency figures, or hosting-cost comparison are recorded anywhere in the repo.]**
-4. §8 engineering (\~1 page): Git workflow, DVC, MLflow, tests and CI, planned README sections (purpose, quick start, data setup, training, API, structure, licences). **[Partial — Git workflow, Docker Compose for PostgreSQL (root `docker-compose.yml`), and a root `README.md` (purpose, repo layout, quick start, tests) now exist, plus `etl/README.md` for that component and CI (`.github/workflows/ci.yml`, lint + tests on PRs for both backend and web). Still missing: DVC, MLflow, and dedicated training/data-setup docs.]**
+4. §8 engineering (\~1 page): Git workflow, DVC, MLflow, tests and CI, planned README sections (purpose, quick start, data setup, training, API, structure, licences). **[Partial — Git workflow, Docker Compose for PostgreSQL (root `docker-compose.yml`), DVC with a Google Drive remote (README "Data versioning" section), and a root `README.md` (purpose, repo layout, quick start, tests) now exist, plus `etl/README.md` for that component and CI (`.github/workflows/ci.yml`, lint + tests on PRs for both backend and web). Still missing: MLflow and dedicated training/data-setup docs.]**
 5. §9 (\~1.5 pages): a Gantt from January to the final submission (DAE, full web flow, user test, final pitch, final report) and a risk register (impact × likelihood, owner, trigger, Plan B). **[Not started — no Gantt chart exists; the architecture doc has a risk table but without impact×likelihood scoring, owners, triggers, or Plan B columns as this task requires.]**
 
 **Phase 4 – assemble draft v1 (21 – 27 Dec, \~12 h)**
@@ -236,9 +236,9 @@ Ziv runs the schedule and advisor contact, sets up the engineering base, builds 
 
 ### Deliverables
 
-- [ ] Report template, page budget, feedback log – 2 Dec *(partial — template and page budgets delivered via `Interim_Report_Template.md`, committed 3 Dec; no feedback-log file exists)*
-- [ ] Advisor answer on the training-data question – 6 Dec *(not yet due; no evidence in the repo of advisor contact)*
-- [ ] Repo layout, DVC, CI – 6 Dec (CI by 13 Dec) *(partial — repo now matches the architecture doc's full layout (`backend/`, `web/`, `ml/`, `etl/`, `db/`, `docs/`) plus a root README and `.github/workflows/ci.yml` running lint+tests on both backend and web; still missing: DVC, and no PR+review workflow — commits still go straight to `main`)*
+- [x] Report template, page budget, feedback log – 2 Dec *(delivered via `Interim_Report_Template.md`, committed 3 Dec; feedback log entry added 9 Dec)*
+- [x] Advisor answer on the training-data question – 6 Dec *(advisor gave the team a free hand on all three open questions; logged 9 Dec)*
+- [ ] Repo layout, DVC, CI – 6 Dec (CI by 13 Dec) *(partial — repo now matches the architecture doc's full layout (`backend/`, `web/`, `ml/`, `etl/`, `db/`, `docs/`) plus a root README and `.github/workflows/ci.yml` running lint+tests on both backend and web; DVC set up 9 Dec with a Google Drive remote; still missing: no PR+review workflow — commits still go straight to `main`)*
 - [ ] Working web slice with screenshots and latency – 13 Dec *(partial — backend, web, legality filter, and a placeholder recommender are built and verified end-to-end locally with real latency numbers; still missing: Neon wiring, Reut's real algorithm in place of the placeholder, saved screenshot files, and pushing this code to GitHub)*
 - [ ] Draft §5 (system), §8, §9 – 20 Dec *(not started — template sections still `[TBD]`)*
 - [ ] §1 + assembled draft v1 with appendices – 27 Dec *(not started)*
@@ -264,6 +264,6 @@ If the 13 Dec hand-off slips by more than three days, Reut continues on the HF s
 
 - Hours are estimates for comparing load, not commitments; at the kickoff each of us states weekly availability, and tasks move if someone has less time.
 - The role mapping (Reut = A, David = B, Ziv = C) follows our current work; the database moves from Ziv to David so each pillar has one owner.
-- Open for the advisor by 6 Dec: may we train on the HF community corpus, or only use it for exploration and pipeline testing against 2025–2026 tournaments? Reut's split and David's collection target both depend on the answer.
+- Resolved 9 Dec: the advisor gave the team a free hand — the HF community corpus may be used for both training and exploration, and the time-split/KPI choices are ours to make. Reut's split and David's collection target are no longer blocked on an advisor answer.
 - Not checked yet: whether a GitHub repo with real code already exists beyond the docs folder. If it does, Ziv's Phase 1 shrinks to DVC and CI.
 - The numerical target is set from our own baseline spread plus the gains reported in the papers Reut reads; no target number is fixed in this plan on purpose.
