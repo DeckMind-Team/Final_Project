@@ -1,0 +1,4 @@
+# Optional, for the report runs (install if your Python version has wheels for them):
+gensim>=4.3            # Item2Vec with real skip-gram negative sampling (back-end "gensim")
+umap-learn>=0.5        # UMAP instead of PCA before HDBSCAN
+hdbscan>=0.8.33        # only for the DBCV validity score
