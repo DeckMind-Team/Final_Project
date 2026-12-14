@@ -23,7 +23,7 @@ class LegalityViolation(BaseModel):
 class RecommendationItem(BaseModel):
     card_id: int
     name: str
-    score: int
+    score: float
     reason: str
 
 

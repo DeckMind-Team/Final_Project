@@ -1,0 +1,4 @@
+# Trained model artifacts are generated, not committed.
+*
+!.gitignore
+!.gitkeep
