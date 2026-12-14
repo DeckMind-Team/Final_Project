@@ -31,7 +31,7 @@ import random
 import sys
 import time
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import numpy as np
 import pandas as pd
@@ -285,7 +285,7 @@ def main(argv=None):
         fh.write("\n".join(lines) + "\n")
 
     info = {
-        "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "args": vars(args),
         "decks_file_sha256": file_sha256(args.decks),
         "n_decks": len(decks),
