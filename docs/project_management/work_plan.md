@@ -100,11 +100,11 @@ Reut turns the one-off baseline notebook into a repeatable evaluation harness, s
 
 ### Deliverables
 
-- [ ] Data requirements v2 to David – 2 Dec
-- [ ] Evaluation module in the repo, 5-seed baseline results – 13 Dec
-- [ ] Literature extraction table (9–10 papers) – 13 Dec
-- [ ] Results table + Item2Vec and clustering figures + run times – 20 Dec
-- [ ] Draft §2 (ML), §3 (technical), §5 (models), §6, §7 (explainability) – 27 Dec
+- [x] Data requirements v2 to David – 2 Dec *(delivered late, 13 Dec — `docs/project_management/data_requirements_v2.md`)*
+- [ ] Evaluation module in the repo, 5-seed baseline results – 13 Dec *(partial — the harness exists and is unit-tested (`ml/evaluation/{evaluate,metrics,significance,error_analysis}.py`, `ml/tests/test_ml.py`), but no run output is saved: `ml/results/` is still empty, so no 5-seed results exist yet)*
+- [ ] Literature extraction table (9–10 papers) – 13 Dec *(not started — no extraction-table file found anywhere in the repo)*
+- [ ] Results table + Item2Vec and clustering figures + run times – 20 Dec *(partial — `ml/models/item2vec.npz` is trained and wired into the backend (15 Dec, `ml/engine/item2vec_engine.py`), but the formal results table and figures are still unfilled `[RUN]` placeholders in `docs/reports/interim/sections/{03_metrics,05_model_selection,06_evaluation_plan}_reut.md`)*
+- [ ] Draft §2 (ML), §3 (technical), §5 (models), §6, §7 (explainability) – 27 Dec *(partial — §3, §5, §6, §7 drafted with `[RUN]` placeholders pending the real harness run; §2 ML literature review has no file yet)*
 - [ ] Final revisions – 10 Jan
 
 ### Dependencies
@@ -167,12 +167,12 @@ David secures a recent, dated, legally usable deck dataset, takes ownership of t
 
 ### Deliverables
 
-- [ ] Source and terms table – 6 Dec
-- [ ] Historical ban lists loaded – 10 Dec
-- [ ] Dated tournament dataset in the database + data card – 13 Dec
-- [ ] EDA v2 notebook and figures – 20 Dec
-- [ ] ERD + data dictionary – 20 Dec
-- [ ] Draft §2 (tools), §3 (use case, KPIs), §4, §7 (fairness, privacy) – 27 Dec
+- [x] Source and terms table – 6 Dec *(delivered late — `docs/david/phases_1_2/sources.csv`)*
+- [x] Historical ban lists loaded – 10 Dec *(10 historical snapshots, 2,230 restriction rows — §4.6)*
+- [ ] Dated tournament dataset in the database + data card – 13 Dec *(partial by design — the data card exists (`docs/david/data_card.md`), but the shared database's `tournaments` table is still empty as of 15 Dec; the 100-deck Plan B competitive cohort stays private per `AGENTS.md` pending external-use permissions, so this is the stated Plan B outcome, not the original 300-deck target)*
+- [x] EDA v2 notebook and figures – 20 Dec *(delivered early, 15 Dec — `docs/david/phase_3/EDA_v2.ipynb`, figures, `FINDINGS.md`)*
+- [x] ERD + data dictionary – 20 Dec *(delivered early, 15 Dec — `docs/david/phase_3/private_erd.png`, `private_dictionary.csv`, plus the shared `docs/david/database.md` appendix)*
+- [x] Draft §2 (tools), §3 (use case, KPIs), §4, §7 (fairness, privacy) – 27 Dec *(delivered early, 15 Dec — all 8 subtasks done per `docs/david/phase_3/STATUS.md`; combined into `docs/david/phase_4/David.md`/`.pdf`/`.docx`, self-checked against the guidelines in `docs/david/phase_4/CHECK.md`)*
 - [ ] Final revisions – 10 Jan
 
 ### Dependencies
@@ -238,9 +238,9 @@ Ziv runs the schedule and advisor contact, sets up the engineering base, builds 
 
 - [x] Report template, page budget, feedback log – 2 Dec *(delivered via `Interim_Report_Template.md`, committed 3 Dec; feedback log entry added 9 Dec)*
 - [x] Advisor answer on the training-data question – 6 Dec *(advisor gave the team a free hand on all three open questions; logged 9 Dec)*
-- [ ] Repo layout, DVC, CI – 6 Dec (CI by 13 Dec) *(partial — repo now matches the architecture doc's full layout (`backend/`, `web/`, `ml/`, `etl/`, `db/`, `docs/`) plus a root README and `.github/workflows/ci.yml` running lint+tests on both backend and web; DVC set up 9 Dec with a Google Drive remote; still missing: no PR+review workflow — commits still go straight to `main`)*
-- [ ] Working web slice with screenshots and latency – 13 Dec *(partial — backend, web, legality filter, and a placeholder recommender are built and verified end-to-end both locally and against Neon (9 Dec), with real latency numbers from the local run; still missing: Reut's real algorithm in place of the placeholder, Neon latency numbers, and saved screenshot files)*
-- [ ] Draft §5 (system), §8, §9 – 20 Dec *(partial — §5 architecture diagram and as-built-vs-planned table drafted 15 Dec (`docs/reports/interim/sections/05_architecture_ziv.md`); §5 design decisions/resources, §8, §9 still `[TBD]` in the template)*
+- [x] Repo layout, DVC, CI – 6 Dec (CI by 13 Dec) *(repo layout, DVC and CI done 9 Dec; PR+review workflow added 15 Dec — `CONTRIBUTING.md`, demonstrated via PR #1 (merged), branch protection on `main` still needs David as repo admin to enable)*
+- [ ] Working web slice with screenshots and latency – 13 Dec *(partial — backend, web, legality filter, and screenshots (`docs/screenshots/`) are done; Item2Vec is wired in as of 15 Dec replacing the placeholder recommender; still missing: Neon latency numbers — the latency script has only been run against the local database)*
+- [ ] Draft §5 (system), §8, §9 – 20 Dec *(partial — §5 architecture diagram done 15 Dec; §9 risk register columns (impact×likelihood, owner, trigger, Plan B) filled in 15 Dec via PR #2 (merged); still missing: §5 design decisions/resources, §8 MLflow/training docs, and the §9 Gantt chart)*
 - [ ] §1 + assembled draft v1 with appendices – 27 Dec *(not started)*
 - [ ] Submitted report – 13 Jan *(not started)*
 
