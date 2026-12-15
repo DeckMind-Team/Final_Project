@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "source": 202236,
+    "malformed": 42205,
+    "size": 1818,
+    "copies": 2563,
+    "other_format": 56307,
+    "unknown": 5588,
+    "passed": 93645,
+    "original_overlap": 207,
+    "bad_ids": 11,
+    "section": 93,
+    "placeholder": 6,
+    "new": 90807,
+    "duplicate": 2631
+  },
+  "categories": {
+    "Fun/Casual Decks": 12747,
+    "Meta Decks": 15294,
+    "Non-Meta Decks": 47107,
+    "Tournament Meta Decks": 15659
+  }
+}

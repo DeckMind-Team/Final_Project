@@ -1,0 +1,16 @@
+model,bucket,size,sum,mean
+archetype,other_seen,433,209,0.48267898383371827
+archetype,staple,19,18,0.9473684210526315
+archetype,unseen,230,0,0.0
+cooccurrence,other_seen,433,184,0.42494226327944573
+cooccurrence,staple,19,19,1.0
+cooccurrence,unseen,230,0,0.0
+item2vec,other_seen,433,203,0.46882217090069284
+item2vec,staple,19,9,0.47368421052631576
+item2vec,unseen,230,0,0.0
+item2vec_hybrid,other_seen,433,233,0.5381062355658198
+item2vec_hybrid,staple,19,18,0.9473684210526315
+item2vec_hybrid,unseen,230,0,0.0
+popularity,other_seen,433,91,0.21016166281755197
+popularity,staple,19,19,1.0
+popularity,unseen,230,0,0.0

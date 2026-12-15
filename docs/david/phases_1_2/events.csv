@@ -1,0 +1,5 @@
+event,event_date,banlist_date,hf_structural,publication_match,rule_release_pass,eligible,selected,reserve,calendar,publication
+YCS Columbus,2026-05-23,2026-05-18,32,30,27,25,25,0,https://www.yugioh-card.com/en/events-item/2026-ycs-columbus/,https://yugiohblog.konami.com/2026/ycs/advanced-format-main-event-top-32-deck-lists/
+YCS Montreal,2026-08-15,2026-05-18,31,28,31,28,25,3,https://www.yugioh-card.com/en/events-item/2026-ycs-montreal/,https://yugiohblog.konami.com/2026/ycs/2026-08-quebec/ycs-montreal-top-32-deck-lists/
+YCS Houston,2026-10-17,2026-09-28,32,31,32,29,25,4,https://www.yugioh-card.com/en/events-item/2026-ycs-houston/,https://yugiohblog.konami.com/2026/ycs/ycs-houston-advanced-main-event-top-32-deck-lists/
+YCS Orlando,2026-11-07,2026-10-19,32,28,30,27,25,2,https://www.yugioh-card.com/en/events-item/2026-ycs-orlando/,https://yugiohblog.konami.com/2026/ycs/ycs-orlando-advanced-main-event-top-32-deck-lists/

@@ -1,0 +1,3 @@
+# DeckMind team preservation rule
+
+David requires this rule throughout the project. Before making changes, check the current files, repository state and ownership of any affected work. Prefer new, separate additions. Preserve teammates' and other contributors' work. Obtain David's explicit approval **before** editing, overwriting, renaming, moving or deleting anyone else's existing files, code, text, data, database records or other contributions. Treat uncertain ownership as shared. Check for indirect changes from loaders, migrations, formatters, generators and automated cleanup. Report what was added and verify existing work remains intact.

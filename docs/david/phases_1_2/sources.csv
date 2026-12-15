@@ -1,0 +1,10 @@
+source,access,terms_evidence,internal_exploration,training,display_or_redistribution,open_question
+HF feregrino,https://huggingface.co/datasets/feregrino/yugioh-decks/tree/fec4b99af4353978c2efd5320c9c52c3c75f479b,CC BY-SA 3.0 label and upstream YGOPRODeck,Private community and scoped Plan B test,Community only under project decision,Pending,Underlying rights and derivatives
+YGOPRODeck API,https://ygoprodeck.com/api-guide/,Documented API and caching guidance,Existing catalogue for ID and date checks,No independent approval,Pending,Reuse beyond local catalogue
+YGOPRODeck tournaments,https://ygoprodeck.com/tournaments/,No bulk grant confirmed,Public reference only,Pending,Pending,Export and ML request sent 15 Dec
+Konami YCS,https://yugiohblog.konami.com/2026/ycs/advanced-format-main-event-top-32-deck-lists/,Site scope unresolved,Event and composition checks only,Pending,Pending,Reuse request sent 15 Dec
+Konami restrictions,https://www.yugioh-card.com/eu/website-terms/,Regional terms,Compare dated notices,No,Pending,Regional differences
+YAML Yugi,https://github.com/DawnbrandBots/yaml-yugi-limit-regulation,AGPL-3.0 repository label,Reconstructed restriction checks only,No,Pending,Underlying data and delayed effects
+YGOResources,https://db.ygoresources.com/about/api,Targeted API with caching,Optional metadata only,No,Pending,Contact before full offline copy
+YGO-Turns,https://huggingface.co/datasets/Rifa456/YGO-Turns,Not assessed for reuse,Excluded partial states,No,No,No complete event lists established
+YGOData,https://ygodata.com/,Not assessed for reuse,Excluded match statistics,No,No,No complete event lists established

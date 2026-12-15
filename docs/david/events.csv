@@ -1,0 +1,9 @@
+event,weekend_start,weekend_end,candidate_rules_date,nominal_slots,calendar,deck_publication,status
+Providence,2025-05-03,2025-05-04,2025-04-07,32,https://www.yugioh-card.com/en/events-item/2025-ycs-providence/,https://yugiohblog.konami.com/2025/ycs/ycs-providence-top-32-decklists-2/,pending_permission
+North America WCQ,2025-07-11,2025-07-13,2025-04-07,64,https://www.yugioh-card.com/en/events-item/2025-na-wcq/,https://yugiohblog.konami.com/2025/championships/nawcq-top-64-deck-lists/,pending_permission
+Vancouver,2025-08-16,2025-08-17,2025-04-07,32,https://www.yugioh-card.com/en/events-item/2025-ycs-vancouver/,https://yugiohblog.konami.com/2025/ycs/ycs-vancouver-top-32-deck-lists/,pending_permission
+Pittsburgh,2025-11-08,2025-11-09,2025-10-27,32,https://www.yugioh-card.com/en/events-item/2025-ycs-pittsburgh/,https://yugiohblog.konami.com/2025/ycs/ycs-pittsburgh-top-32-deck-lists/,pending_permission
+NA Remote Duel,2025-12-06,2025-12-07,2025-10-27,32,https://www.yugioh-card.com/en/events-item/2025-na-rdycs/,https://yugiohblog.konami.com/2025/ycs/2025-north-america-remote-duel-ycs-top-32-deck-lists/,pending_permission
+Columbus,2026-05-23,2026-05-24,2026-05-18,32,https://www.yugioh-card.com/en/events-item/2026-ycs-columbus/,https://yugiohblog.konami.com/2026/ycs/advanced-format-main-event-top-32-deck-lists/,pending_permission
+Houston,2026-10-16,2026-10-18,2026-09-28,32,https://www.yugioh-card.com/en/events-item/2026-ycs-houston/,https://yugiohblog.konami.com/2026/ycs/ycs-houston-advanced-main-event-top-32-deck-lists/,pending_permission
+Orlando,2026-11-06,2026-11-08,2026-10-19,32,https://www.yugioh-card.com/en/events-item/2026-ycs-orlando/,https://yugiohblog.konami.com/2026/ycs/ycs-orlando-advanced-main-event-top-32-deck-lists/,pending_permission

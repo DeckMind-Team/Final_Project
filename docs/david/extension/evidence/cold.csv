@@ -1,0 +1,11 @@
+model,train_pop,size,sum,mean
+archetype,False,4530,2242,0.4949227373068433
+archetype,True,599,0,0.0
+cooccurrence,False,4530,1761,0.3887417218543046
+cooccurrence,True,599,0,0.0
+item2vec,False,4530,1828,0.40353200883002205
+item2vec,True,599,0,0.0
+item2vec_hybrid,False,4530,2456,0.5421633554083886
+item2vec_hybrid,True,599,0,0.0
+popularity,False,4530,785,0.17328918322295805
+popularity,True,599,0,0.0

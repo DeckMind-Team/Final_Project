@@ -1,0 +1,6 @@
+,main_count,extra_count,side_count,unique_main,repeat_slots
+main_count,1.0,-0.033,-0.043,0.416,0.351
+extra_count,-0.033,1.0,0.14,-0.138,0.123
+side_count,-0.043,0.14,1.0,-0.003,-0.051
+unique_main,0.416,-0.138,-0.003,1.0,-0.589
+repeat_slots,0.351,0.123,-0.051,-0.589,1.0
