@@ -1,0 +1,65 @@
+object,field,type,rule,meaning
+data_sources,source_id,text,PK,"Short key for HF, history or catalogue"
+data_sources,url,text,-,Provider or pinned export
+data_sources,scope,text,-,Internal purpose
+data_sources,external_clearance,boolean,false,External reuse has not been granted
+ingestion_runs,run_id,integer,PK,Load identifier
+ingestion_runs,source_id,text,FK,Source key in data_sources
+ingestion_runs,imported_at,timestamptz,now,Database ingestion timestamp
+ingestion_runs,payload_sha256,char(64),-,SHA-256 of the combined minimized payload
+ingestion_runs,unit,text,-,Unit of the four counters
+ingestion_runs,fetched,integer,-,Loaded plus rejected plus reserved
+ingestion_runs,loaded,integer,-,Units imported
+ingestion_runs,rejected,integer,-,Units excluded
+ingestion_runs,reserve,integer,-,Eligible units held back
+cards,card_id,integer,PK,Canonical passcode
+cards,is_extra_deck,boolean,-,Extra Deck classification
+cards,tcg_release_date,date,nullable,Catalogue release date where known
+cards,run_id,integer,FK,Catalogue ingestion_runs key
+banlists,banlist_id,date,PK,Start of rule interval
+banlists,format,text,tcg,Game format
+banlists,effective_date,date,generated,Equal to banlist_id
+banlists,run_id,integer,FK,History ingestion_runs key
+banlist_entries,banlist_id,date,PK/FK,Rule version in banlists
+banlist_entries,card_id,integer,PK/FK,Restricted card in cards
+banlist_entries,status,text,enum,"Forbidden, limited or semi_limited"
+banlist_entries,max_copies,integer,generated,"Combined cap of zero, one or two respectively"
+tournaments,name,text,PK/U1,Event name unique in this sample
+tournaments,start_date,date,U1,"Event start, not upload date"
+tournaments,banlist_id,date,U1/FK,Applicable banlists key at or before start
+tournaments,calendar,text,-,Official event URL
+tournaments,publication,text,-,Published list URL
+tournaments,run_id,integer,FK,Event ingestion_runs key
+decks,deck_id,text,PK,Opaque deck code
+decks,event_name,text,FK1,Event name in tournaments
+decks,event_date,date,FK1,Matching tournament start
+decks,banlist_id,date,FK1,Matching event rule version
+decks,placement,text,-,Reported placement band
+decks,content_hash,char(64),unique,SHA-256 of three sorted card arrays
+decks,near_duplicate_group,integer,-,Connected component of Main ID Jaccard >= 0.70
+decks,shard,integer,U2,Source file ordinal
+decks,source_record,integer,U2,Record within file
+decks,run_id,integer,FK,Deck ingestion_runs key
+decks,role,text,test_only,Reserved for evaluation
+decks,results_verified,boolean,false,Exact placing not independently confirmed
+deck_cards,deck_id,text,PK/FK,Parent decks key
+deck_cards,card_id,integer,PK/FK,Canonical cards key
+deck_cards,section,text,PK,"Main, extra or side"
+deck_cards,quantity,integer,1-3,Copies within section
+data_quality_issues,run_id,integer,PK/FK,Ingestion reference to ingestion_runs
+data_quality_issues,event_name,text,FK,Event reference to tournaments.name
+data_quality_issues,shard,integer,PK,Source file ordinal
+data_quality_issues,source_record,integer,PK,Excluded record within file
+data_quality_issues,reasons,jsonb,nonempty,Array of rejection categories
+v_deck_summary,deck_id,text,derived,Grouped deck key
+v_deck_summary,main_count,bigint,derived,Main copies
+v_deck_summary,extra_count,bigint,derived,Extra copies
+v_deck_summary,side_count,bigint,derived,Side copies
+v_deck_legality,deck_id,text,derived,Grouped deck key
+v_deck_legality,main_count,bigint,derived,Main copies
+v_deck_legality,extra_count,bigint,derived,Extra copies
+v_deck_legality,side_count,bigint,derived,Side copies
+v_deck_legality,copy_violations,bigint,derived,Card identities over combined limit
+v_deck_legality,section_violations,bigint,derived,Card identities in wrong Main or Extra section
+v_deck_legality,is_legal,boolean,derived,"Size, copy and section constraints satisfied"
+v_deck_legality,is_valid_partial,boolean,derived,Same checks without Main minimum

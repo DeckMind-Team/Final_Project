@@ -1,0 +1,112 @@
+sample,field,unit,n,missing,pct
+Community,deck_id,deck,206,0,0.0000
+Community,source,deck,206,0,0.0000
+Community,origin,deck,206,0,0.0000
+Community,results_verified,deck,206,0,0.0000
+Community,event_name,deck,206,206,100.0000
+Community,event_date,deck,206,206,100.0000
+Community,event_tier,deck,206,206,100.0000
+Community,placement,deck,206,206,100.0000
+Community,placement_rank,deck,206,206,100.0000
+Community,archetype_label,deck,206,206,100.0000
+Community,format,deck,206,0,0.0000
+Community,banlist_date,deck,206,206,100.0000
+Community,section,entry,8333,0,0.0000
+Community,card_id,entry,8333,0,0.0000
+Community,card_name,entry,8333,0,0.0000
+Community,quantity,entry,8333,0,0.0000
+Community,frame_type,entry,8333,0,0.0000
+Community,card_archetype,entry,8333,3638,43.6577
+Community,is_placeholder,entry,8333,0,0.0000
+Community,is_legal,deck,206,0,0.0000
+Community,is_valid_partial,deck,206,0,0.0000
+YCS,deck_id,deck,100,0,0.0000
+YCS,source,deck,100,0,0.0000
+YCS,origin,deck,100,0,0.0000
+YCS,event_name,deck,100,0,0.0000
+YCS,event_date,deck,100,0,0.0000
+YCS,event_tier,deck,100,0,0.0000
+YCS,placement,deck,100,0,0.0000
+YCS,format,deck,100,0,0.0000
+YCS,banlist_date,deck,100,0,0.0000
+YCS,section,entry,4281,0,0.0000
+YCS,card_id,entry,4281,0,0.0000
+YCS,card_name,entry,4281,0,0.0000
+YCS,quantity,entry,4281,0,0.0000
+YCS,card_archetype,entry,4281,1318,30.7872
+YCS,is_placeholder,entry,4281,0,0.0000
+YCS,is_legal,deck,100,0,0.0000
+YCS,results_verified,deck,100,0,0.0000
+YCS,role,deck,100,0,0.0000
+YCS Columbus,deck_id,deck,25,0,0.0000
+YCS Columbus,source,deck,25,0,0.0000
+YCS Columbus,origin,deck,25,0,0.0000
+YCS Columbus,event_name,deck,25,0,0.0000
+YCS Columbus,event_date,deck,25,0,0.0000
+YCS Columbus,event_tier,deck,25,0,0.0000
+YCS Columbus,placement,deck,25,0,0.0000
+YCS Columbus,format,deck,25,0,0.0000
+YCS Columbus,banlist_date,deck,25,0,0.0000
+YCS Columbus,section,entry,1048,0,0.0000
+YCS Columbus,card_id,entry,1048,0,0.0000
+YCS Columbus,card_name,entry,1048,0,0.0000
+YCS Columbus,quantity,entry,1048,0,0.0000
+YCS Columbus,card_archetype,entry,1048,313,29.8664
+YCS Columbus,is_placeholder,entry,1048,0,0.0000
+YCS Columbus,is_legal,deck,25,0,0.0000
+YCS Columbus,results_verified,deck,25,0,0.0000
+YCS Columbus,role,deck,25,0,0.0000
+YCS Montreal,deck_id,deck,25,0,0.0000
+YCS Montreal,source,deck,25,0,0.0000
+YCS Montreal,origin,deck,25,0,0.0000
+YCS Montreal,event_name,deck,25,0,0.0000
+YCS Montreal,event_date,deck,25,0,0.0000
+YCS Montreal,event_tier,deck,25,0,0.0000
+YCS Montreal,placement,deck,25,0,0.0000
+YCS Montreal,format,deck,25,0,0.0000
+YCS Montreal,banlist_date,deck,25,0,0.0000
+YCS Montreal,section,entry,1092,0,0.0000
+YCS Montreal,card_id,entry,1092,0,0.0000
+YCS Montreal,card_name,entry,1092,0,0.0000
+YCS Montreal,quantity,entry,1092,0,0.0000
+YCS Montreal,card_archetype,entry,1092,351,32.1429
+YCS Montreal,is_placeholder,entry,1092,0,0.0000
+YCS Montreal,is_legal,deck,25,0,0.0000
+YCS Montreal,results_verified,deck,25,0,0.0000
+YCS Montreal,role,deck,25,0,0.0000
+YCS Houston,deck_id,deck,25,0,0.0000
+YCS Houston,source,deck,25,0,0.0000
+YCS Houston,origin,deck,25,0,0.0000
+YCS Houston,event_name,deck,25,0,0.0000
+YCS Houston,event_date,deck,25,0,0.0000
+YCS Houston,event_tier,deck,25,0,0.0000
+YCS Houston,placement,deck,25,0,0.0000
+YCS Houston,format,deck,25,0,0.0000
+YCS Houston,banlist_date,deck,25,0,0.0000
+YCS Houston,section,entry,1135,0,0.0000
+YCS Houston,card_id,entry,1135,0,0.0000
+YCS Houston,card_name,entry,1135,0,0.0000
+YCS Houston,quantity,entry,1135,0,0.0000
+YCS Houston,card_archetype,entry,1135,348,30.6608
+YCS Houston,is_placeholder,entry,1135,0,0.0000
+YCS Houston,is_legal,deck,25,0,0.0000
+YCS Houston,results_verified,deck,25,0,0.0000
+YCS Houston,role,deck,25,0,0.0000
+YCS Orlando,deck_id,deck,25,0,0.0000
+YCS Orlando,source,deck,25,0,0.0000
+YCS Orlando,origin,deck,25,0,0.0000
+YCS Orlando,event_name,deck,25,0,0.0000
+YCS Orlando,event_date,deck,25,0,0.0000
+YCS Orlando,event_tier,deck,25,0,0.0000
+YCS Orlando,placement,deck,25,0,0.0000
+YCS Orlando,format,deck,25,0,0.0000
+YCS Orlando,banlist_date,deck,25,0,0.0000
+YCS Orlando,section,entry,1006,0,0.0000
+YCS Orlando,card_id,entry,1006,0,0.0000
+YCS Orlando,card_name,entry,1006,0,0.0000
+YCS Orlando,quantity,entry,1006,0,0.0000
+YCS Orlando,card_archetype,entry,1006,306,30.4175
+YCS Orlando,is_placeholder,entry,1006,0,0.0000
+YCS Orlando,is_legal,deck,25,0,0.0000
+YCS Orlando,results_verified,deck,25,0,0.0000
+YCS Orlando,role,deck,25,0,0.0000

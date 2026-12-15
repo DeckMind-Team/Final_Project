@@ -1,3 +1,7 @@
 # DeckMind team preservation rule
 
+## David's standing scope
+
+For every task, first check David's section in docs/project_management/work_plan.md. Work and report progress strictly within David's responsibilities. Track only his tasks in docs/david/phase_3/STATUS.md, with evidence and dependencies. This includes data sources, permissions, collection, cleaning, database, historical rules, EDA, ERD, dictionary, tools survey, use case, product KPIs, fairness, privacy, handoff preparation and data-focused reviews. Reut owns model training, evaluation, splits and ML fixes. Ziv owns integration, application, infrastructure and report assembly. Flag dependencies for their owners without carrying out their work. Do not send handoffs without explicit permission. Private Plan B rows stay out of Git and shared tables. Respect the preservation rule below.
+
 David requires this rule throughout the project. Before making changes, check the current files, repository state and ownership of any affected work. Prefer new, separate additions. Preserve teammates' and other contributors' work. Obtain David's explicit approval **before** editing, overwriting, renaming, moving or deleting anyone else's existing files, code, text, data, database records or other contributions. Treat uncertain ownership as shared. Check for indirect changes from loaders, migrations, formatters, generators and automated cleanup. Report what was added and verify existing work remains intact.

@@ -1,0 +1,31 @@
+sample,measure,extra,main,side,unique_main,repeat_slots
+Community,extra,1.0000,-0.0330,0.1401,-0.1375,0.1234
+Community,main,-0.0330,1.0000,-0.0427,0.4163,0.3505
+Community,side,0.1401,-0.0427,1.0000,-0.0028,-0.0512
+Community,unique_main,-0.1375,0.4163,-0.0028,1.0000,-0.5892
+Community,repeat_slots,0.1234,0.3505,-0.0512,-0.5892,1.0000
+YCS,extra,,,,,
+YCS,main,,1.0000,,0.6645,0.0409
+YCS,side,,,,,
+YCS,unique_main,,0.6645,,1.0000,-0.5099
+YCS,repeat_slots,,0.0409,,-0.5099,1.0000
+YCS Columbus,extra,,,,,
+YCS Columbus,main,,1.0000,,0.3495,0.1115
+YCS Columbus,side,,,,,
+YCS Columbus,unique_main,,0.3495,,1.0000,-0.8751
+YCS Columbus,repeat_slots,,0.1115,,-0.8751,1.0000
+YCS Montreal,extra,,,,,
+YCS Montreal,main,,1.0000,,0.7351,0.3116
+YCS Montreal,side,,,,,
+YCS Montreal,unique_main,,0.7351,,1.0000,-0.1597
+YCS Montreal,repeat_slots,,0.3116,,-0.1597,1.0000
+YCS Houston,extra,,,,,
+YCS Houston,main,,1.0000,,0.7969,0.2928
+YCS Houston,side,,,,,
+YCS Houston,unique_main,,0.7969,,1.0000,-0.0855
+YCS Houston,repeat_slots,,0.2928,,-0.0855,1.0000
+YCS Orlando,extra,,,,,
+YCS Orlando,main,,1.0000,,0.6380,-0.4213
+YCS Orlando,side,,,,,
+YCS Orlando,unique_main,,0.6380,,1.0000,-0.9558
+YCS Orlando,repeat_slots,,-0.4213,,-0.9558,1.0000
