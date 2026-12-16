@@ -4,8 +4,8 @@ Migrated from the "Design decisions and main risks" table in
 `docs/architecture/DeckMind_AI_Architecture.md` (planning draft, 4 Nov 2026).
 Impact × likelihood, owner, trigger and Plan B filled in below from the
 project's current state as of 15 Dec 2026 — see
-`docs/project_management/work_plan.md`, Ziv's §9 task. A Gantt chart to
-final submission is still outstanding.
+`docs/project_management/work_plan.md`, Ziv's §9 task. The accompanying
+Gantt chart to final submission is in `docs/project_management/gantt/gantt.md`.
 
 | Risk | Effect | Mitigation in the design | Impact × likelihood | Owner | Trigger | Plan B |
 | --- | --- | --- | --- | --- | --- | --- |
