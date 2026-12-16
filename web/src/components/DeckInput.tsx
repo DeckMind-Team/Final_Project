@@ -1,6 +1,17 @@
+import type { FormEvent } from "react";
+
 const PLACEHOLDER = "Main:\n3 Dark Magician\n...";
 
-export default function DeckInput({ deckText, setDeckText, topK, setTopK, onSubmit, loading }) {
+interface DeckInputProps {
+  deckText: string;
+  setDeckText: (value: string) => void;
+  topK: number | string;
+  setTopK: (value: string) => void;
+  onSubmit: (e: FormEvent<HTMLFormElement>) => void;
+  loading: boolean;
+}
+
+export default function DeckInput({ deckText, setDeckText, topK, setTopK, onSubmit, loading }: DeckInputProps) {
   return (
     <section className="panel">
       <h2 className="panel-title">Your deck</h2>

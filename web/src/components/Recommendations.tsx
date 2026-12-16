@@ -1,10 +1,12 @@
-function legalityInfo(result) {
+import type { RecommendationResult } from "../services/api";
+
+function legalityInfo(result: RecommendationResult) {
   if (result.is_legal) return { text: "Legal deck", tone: "ok", icon: "✓" };
   if (result.is_valid_partial) return { text: "Legal so far — partial deck", tone: "warn", icon: "…" };
   return { text: "Illegal deck", tone: "bad", icon: "✕" };
 }
 
-function StatChip({ label, count, max }) {
+function StatChip({ label, count, max }: { label: string; count: number; max: number }) {
   const over = count > max;
   return (
     <span className={`stat-chip${over ? " over-limit" : ""}`}>
@@ -14,7 +16,7 @@ function StatChip({ label, count, max }) {
   );
 }
 
-export default function Recommendations({ result }) {
+export default function Recommendations({ result }: { result: RecommendationResult }) {
   const legality = legalityInfo(result);
 
   return (

@@ -6,14 +6,20 @@
 //   Extra:
 //   1 ABC-Dragon Buster
 // A line with no leading quantity defaults to 1 copy in the current section.
-export function parseDeckText(text) {
+export interface DeckCard {
+  quantity: number;
+  name: string;
+  section: string;
+}
+
+export function parseDeckText(text: string): DeckCard[] {
   const lines = text
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean);
 
   let section = "main";
-  const cards = [];
+  const cards: DeckCard[] = [];
   for (const line of lines) {
     const header = line.match(/^(main|extra|side)\s*(deck)?:?$/i);
     if (header) {
