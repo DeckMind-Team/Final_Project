@@ -120,3 +120,50 @@ not the 4 Nov planning document's full-scope version.
 What stayed the same: the legality rules (`v_deck_legality` / `backend/app/services/legality_service.py` re-derive the same thresholds), the core schema (cards/decks/deck_cards/banlists), and the shape of the pipeline itself — sources feed raw payloads, raw payloads are validated and loaded into Postgres, Postgres feeds training, training produces a model the API serves.
 
 Why the gap is this large and not a problem: the 4 Nov document was an explicit "planning draft for the next lecturer meeting" (its own header says so), sized to the full three-pillar guidelines, not to the ~60-hour interim budget. The interim report only needs a thin, working slice across all three pillars (§Midterm checklist), which is what the diagram above shows end to end, live, against the hosted database.
+
+## 5.4 Resources
+
+**Machines used**
+
+| | Spec |
+| --- | --- |
+| Dev/measurement machine | 13th Gen Intel Core i7-1355U (10 cores / 12 threads), 16 GB RAM, Windows 11 Home — runs the backend, the local Postgres instance, and the latency script |
+| Local database | PostgreSQL in Docker Compose on the machine above |
+| Hosted database | Neon serverless Postgres, AWS `us-east-1` — the dev machine is not in that region, which is why every hosted call below has a network-round-trip floor |
+
+**Training times**
+
+Item2Vec "trains in seconds on a CPU" per `05_model_selection_reut.md`, but the exact
+wall-clock number, the machine it ran on, and inference time per deck are still `[RUN]`
+placeholders in that file — Reut has not sent them yet (work plan dependency: "Reut
+gives Ziv run times on 20 Dec"). This subsection will carry the real numbers once that
+lands; until then, the gap is tracked here rather than guessed at.
+
+**Slice latency** (median / p95, n = 50 requests per endpoint, measured 15 Dec)
+
+| Endpoint | Local Postgres | Neon (hosted) |
+| --- | --- | --- |
+| `/health` | 6.2 ms / 32.8 ms | 368.8 ms / 528.3 ms |
+| `/cards/search` | 57.2 ms / 114.8 ms | 391.1 ms / 561.7 ms |
+| `/decks/recommendations` | 17.0 ms / 25.2 ms | 1,133.6 ms / 1,612.5 ms |
+
+The ~300 ms floor on every Neon call, including the trivial `/health` check, is the
+network round trip to `us-east-1`, not query cost. `/decks/recommendations` adds another
+~700–900 ms on top of that floor for the Item2Vec lookup plus the legality filter — the
+only one of the three with real per-request compute.
+
+**Hosting cost options for the demo**
+
+| Option | Cost | Fit |
+| --- | --- | --- |
+| Render (backend) + Vercel Hobby (web) + Neon free tier (db) | $0/month | Free tier for all three; Render's free web service sleeps after 15 idle minutes (~1 min cold-start wake), which is acceptable for a graded demo but not a live product |
+| Railway Hobby (backend + web) + Neon free tier (db) | ~$5/month | No sleep; simplest to operate as one project; cheapest *paid* option for a small team |
+| Render Starter (backend, no sleep) + Vercel Hobby (web) + Neon free tier (db) | ~$7/month | Backend stays warm; worth it only if the cold-start wake becomes a problem during the live pitch |
+
+Recommendation: the free tier (Render + Vercel + Neon) is enough for the interim and
+final demo — the project already runs against the real hosted Neon database (§5.3), so
+the only new cost is picking a backend/frontend host, and a cold start once per demo
+session is a fair trade for $0/month on a student budget. Move to Railway Hobby only if
+the sleep/wake becomes disruptive during grading.
+
+*Pricing checked December 2026; see [Render vs Railway](https://encore.dev/articles/render-vs-railway), [free hosting tiers compared](https://flaviocopes.com/hosting-free-tiers/).*
