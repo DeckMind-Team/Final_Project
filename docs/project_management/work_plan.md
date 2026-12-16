@@ -170,6 +170,14 @@ David secures a recent, dated, legally usable deck dataset, takes ownership of t
 - [x] Source and terms table – 6 Dec *(delivered late — `docs/david/phases_1_2/sources.csv`)*
 - [x] Historical ban lists loaded – 10 Dec *(10 historical snapshots, 2,230 restriction rows — §4.6)*
 - [ ] Dated tournament dataset in the database + data card – 13 Dec *(partial by design — the data card exists (`docs/david/data_card.md`), but the shared database's `tournaments` table is still empty as of 15 Dec; the 100-deck Plan B competitive cohort stays private per `AGENTS.md` pending external-use permissions, so this is the stated Plan B outcome, not the original 300-deck target)*
+  - [x] **16 Dec update — local collection target reached.** Loaded 364 distinct dated decks from 16 YCS events into a private SQLite database, checked historical limits and release dates, and exported the [2025 data card](../david/ycs_2025/DATA_CARD.md). The 100-deck 2026 test set remains separate.
+  - [x] Completed the [database handover](../../etl/README.md) with Ziv and took ownership of the data layer.
+  - [x] Sent [permission requests](../david/phases_1_2/README.md) to Konami and YGOPRODeck. External approval remains pending.
+  - [x] Loaded the separate [100-deck test set](../david/phases_1_2/DATA_CARD.md) from four 2026 events into a private schema.
+  - [x] Checked all 100 test decks for card IDs, section sizes, copies, release dates and historical restrictions. Excluded player identifiers from the import.
+  - [x] Prepared [local handoff packages](../david/phase_3/STATUS.md) for Reut and Ziv. Neither has been sent.
+  - [x] Screened all 364 records against available official coverage. The [audit](../david/ycs_2025/EVIDENCE.md) confirms 68 compositions, including 53 with a supported finish. Documentation and aggregate results merged in [PR #5](https://github.com/shemladavid/Final_Project/pull/5).
+  - [ ] Resolve source permissions and obtain separate approval before any shared load or handoff to Reut. The shared database deliverable remains open.
 - [x] EDA v2 notebook and figures – 20 Dec *(delivered early, 15 Dec — `docs/david/phase_3/EDA_v2.ipynb`, figures, `FINDINGS.md`)*
 - [x] ERD + data dictionary – 20 Dec *(delivered early, 15 Dec — `docs/david/phase_3/private_erd.png`, `private_dictionary.csv`, plus the shared `docs/david/database.md` appendix)*
 - [x] Draft §2 (tools), §3 (use case, KPIs), §4, §7 (fairness, privacy) – 27 Dec *(delivered early, 15 Dec — all 8 subtasks done per `docs/david/phase_3/STATUS.md`; combined into `docs/david/phase_4/David.md`/`.pdf`/`.docx`, self-checked against the guidelines in `docs/david/phase_4/CHECK.md`)*
