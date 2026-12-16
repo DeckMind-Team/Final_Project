@@ -64,11 +64,51 @@ flowchart LR
   classDef planned fill:#f4f4f4,stroke:#999,stroke-dasharray: 4 4,color:#888;
 ```
 
-## 5.2 What changed since the 4 Nov plan
+## 5.2 Design decisions
+
+Four choices shape the system above. Each table compares what we built against the
+alternatives we considered, grounded in what the running code actually does today —
+not the 4 Nov planning document's full-scope version.
+
+**Database: PostgreSQL vs. MongoDB vs. a graph database**
+
+| | PostgreSQL (chosen) | MongoDB | Graph database (e.g. Neo4j) |
+| --- | --- | --- | --- |
+| Fit for the data | Cards, decks, deck_cards, banlists are relational with foreign keys and set membership — a natural fit for tables and joins | Would work but gains nothing: our documents would just be rows with no real schema flexibility need | Decks-as-graphs (card ↔ co-occurrence edges) fits the Item2Vec idea conceptually, but legality rules and ban-list joins are still relational |
+| Vector search | `pgvector` ships in the same database, so card/deck embeddings can join directly with legality and ban-list data in one query | Needs a bolted-on vector index (Atlas Search) or a separate vector store | Not a native strength; would still need a separate vector store |
+| What's actually running | One Postgres instance (hosted on Neon) holds everything, including the schema's vector columns — though nothing writes to them yet; Item2Vec currently ships as a flat file (`ml/models/item2vec.npz`), read in-process | — | — |
+| Team cost | One system to provision, secure and back up for a 3-person team | A second system to operate alongside Postgres for no clear gain here | A third query language (Cypher) to learn with no payoff for the legality-rule half of the workload |
+
+**Backend framework: FastAPI vs. Django vs. Node/Express**
+
+| | FastAPI (chosen) | Django | Node/Express |
+| --- | --- | --- | --- |
+| Language match | Python — the same language as the ML code (`ml/engine`, `ml/training`), so the recommendation engine runs in-process with no RPC or serialization boundary | Python, same benefit, but heavier (ORM, admin site, templating) for an API-only service we don't need | JavaScript/TypeScript — would mean either a second language for the ML side or porting the engine, for no benefit on a 3-person team already split across Python and React |
+| Validation & docs | Pydantic models validate every request/response; OpenAPI docs are generated automatically at `/docs`, which doubled as our manual test surface before the React client existed | Needs Django REST Framework bolted on for the same thing | Needs a schema library (Zod, etc.) added by hand for the same thing |
+| What's actually running | `backend/app/main.py`, `routes/`, `schemas/`, `services/` — exactly this shape, verified live against both local Postgres and Neon | — | — |
+
+**One backend service vs. a separate ML microservice**
+
+| | One service (chosen) | Separate ML microservice |
+| --- | --- | --- |
+| Why | `ml.engine.recommender` is just a Python import inside `backend/app/services/`, so a request is scored with no network hop — one process to deploy, log and debug for a 3-person team on a ~60-hour budget | Would isolate heavy ML dependencies (gensim, future PyTorch) from the API's uptime, and would let the two scale independently |
+| Cost of the alternative | Not worth it yet: `ml/engine/` is already its own top-level package (matching the 4 Nov plan's intended seam), so splitting it into a separate deployable service later is a packaging change, not a rewrite | Adds a second deployable, an API contract between the two, and latency for every request today — paid up front for scaling needs we don't have |
+| What's actually running | `backend/app/services/recommendation_service.py` calls `ml.engine.recommender` directly; the measured Neon latency numbers (feeding the still-unwritten §5 Resources subsection) already include this in-process call, not a network hop to a second service | — |
+
+**Frontend: React vs. Streamlit**
+
+| | React + Vite (chosen) | Streamlit |
+| --- | --- | --- |
+| Fit for the UX | The web slice needs specific interactions — paste/parse a deck, show per-card legality violations, a ranked recommendation list with a reason string per card — which is standard component work in React but awkward to express in Streamlit's script-rerun model | Streamlit would get a demo on screen faster, since it skips writing a client and a build step entirely |
+| Coupling | React talks to the FastAPI backend over plain `fetch` calls (`web/src/services/api.ts`), the same JSON contract any future client would use | Streamlit apps are typically one Python process that calls the model directly, which would either bypass the FastAPI backend we already built or awkwardly wrap it — undermining the backend/frontend split the architecture is built around |
+| Path forward | A typed client, TanStack Query, or a design system can be layered on later without touching the backend contract | Harder to grow past a prototype: multi-page flows, custom components and fine-grained styling all fight the framework |
+| What's actually running | `web/` (Vite + React + TypeScript as of the TS migration): `Home.tsx` composing `DeckInput`, `CardSearch`, `Recommendations` | — |
+
+## 5.3 What changed since the 4 Nov plan
 
 | Lane (4 Nov plan) | Planned | As it runs now |
 | --- | --- | --- |
-| Client | React SPA with TanStack Query, Zustand, typed client from OpenAPI | React + Vite, plain `fetch` calls (`web/src/services/api.js`), local component state. No codegen. |
+| Client | React SPA with TanStack Query, Zustand, typed client from OpenAPI | React + Vite + TypeScript, plain `fetch` calls (`web/src/services/api.ts`), local component state. No codegen. |
 | Backend API | 4 layers, JWT auth, rate limiting, job queue client | 3 layers (routes → services → engine), no auth, no rate limiting, no queue — every request is handled synchronously in-process |
 | Data layer | PostgreSQL + pgvector, Redis (queue + cache), object storage | PostgreSQL only (hosted on Neon), reached through a psycopg3 pool (`backend/app/database.py`). No Redis, no object storage — card images are not re-hosted. |
 | Offline pipelines | Scheduled ETL worker + ML pipeline + MLflow, publishing back to `model_versions`/`card_embeddings`/`clusters` | ETL loaders and ML training scripts are both run by hand from the CLI (no scheduler). Training writes a flat file (`ml/models/item2vec.npz`), not database rows — `model_versions`, `card_embeddings`, `deck_cluster_assignments` etc. exist in the schema but nothing populates them yet. No MLflow. |
