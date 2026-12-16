@@ -247,7 +247,7 @@ Ziv runs the schedule and advisor contact, sets up the engineering base, builds 
 - [x] Report template, page budget, feedback log – 2 Dec *(delivered via `Interim_Report_Template.md`, committed 3 Dec; feedback log entry added 9 Dec)*
 - [x] Advisor answer on the training-data question – 6 Dec *(advisor gave the team a free hand on all three open questions; logged 9 Dec)*
 - [x] Repo layout, DVC, CI – 6 Dec (CI by 13 Dec) *(repo layout, DVC and CI done 9 Dec; PR+review workflow added 15 Dec — `CONTRIBUTING.md`, demonstrated via PR #1 (merged), branch protection on `main` still needs David as repo admin to enable)*
-- [ ] Working web slice with screenshots and latency – 13 Dec *(partial — backend, web, legality filter, and screenshots (`docs/screenshots/`) are done; Item2Vec is wired in as of 15 Dec replacing the placeholder recommender; still missing: Neon latency numbers — the latency script has only been run against the local database)*
+- [x] Working web slice with screenshots and latency – 13 Dec *(backend, web, legality filter, and screenshots (`docs/screenshots/`) are done; Item2Vec is wired in as of 15 Dec replacing the placeholder recommender; Neon latency numbers recorded 15 Dec (local and hosted, n=50 each) — still need to feed into the §5 Resources subsection, tracked separately below)*
 - [ ] Draft §5 (system), §8, §9 – 20 Dec *(partial — §5 architecture diagram done 15 Dec; §9 risk register columns (impact×likelihood, owner, trigger, Plan B) filled in 15 Dec via PR #2 (merged); still missing: §5 design decisions/resources, §8 MLflow/training docs, and the §9 Gantt chart)*
 - [ ] §1 + assembled draft v1 with appendices – 27 Dec *(not started)*
 - [ ] Submitted report – 13 Jan *(not started)*
