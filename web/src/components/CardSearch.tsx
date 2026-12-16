@@ -1,13 +1,13 @@
-import { useState } from "react";
-import { searchCards } from "../services/api";
+import { useState, type FormEvent } from "react";
+import { searchCards, type CardMatch } from "../services/api";
 
 // Small standalone lookup to check a card's exact name before pasting it
 // into the deck list below — not wired into the recommendations flow.
 export default function CardSearch() {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState(null);
+  const [results, setResults] = useState<CardMatch[] | null>(null);
 
-  async function handleSearch(e) {
+  async function handleSearch(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!query.trim()) {
       setResults(null);

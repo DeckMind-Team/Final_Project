@@ -1,20 +1,20 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import CardSearch from "../components/CardSearch";
 import DeckInput from "../components/DeckInput";
 import Recommendations from "../components/Recommendations";
 import { parseDeckText } from "../parseDeck";
-import { getRecommendations, API_BASE } from "../services/api";
+import { getRecommendations, API_BASE, type RecommendationResult } from "../services/api";
 
 const SAMPLE_DECK = "Main:\n3 Dark Magician\n1 Pot of Greed\n";
 
 export default function Home() {
   const [deckText, setDeckText] = useState(SAMPLE_DECK);
-  const [topK, setTopK] = useState(10);
+  const [topK, setTopK] = useState<number | string>(10);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [result, setResult] = useState(null);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<RecommendationResult | null>(null);
 
-  async function handleSubmit(e) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setError(null);
@@ -23,7 +23,7 @@ export default function Home() {
       const cards = parseDeckText(deckText);
       setResult(await getRecommendations(cards, topK));
     } catch (err) {
-      setError(err.message || "Could not reach the backend.");
+      setError(err instanceof Error ? err.message : "Could not reach the backend.");
     } finally {
       setLoading(false);
     }
