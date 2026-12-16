@@ -19,5 +19,18 @@ services:
       interval: 5s
       retries: 20
 
+  # Experiment tracking. Runs and artifacts are file-backed (no separate DB) —
+  # enough for a 3-person team's training runs. Point MLFLOW_TRACKING_URI at
+  # this when logging a run; see README.md "Experiment tracking (MLflow)".
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.18.0
+    container_name: deckmind-mlflow
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri /mlruns --default-artifact-root /mlruns
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlruns:/mlruns
+
 volumes:
   pgdata:
+  mlruns:

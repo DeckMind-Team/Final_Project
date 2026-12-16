@@ -82,6 +82,26 @@ The remote is a shared folder (`DeckMind-AI-DVC-storage`) — ask Ziv for
 access if `dvc pull`/`dvc push` asks for permission instead of a Google
 sign-in prompt.
 
+## Data setup and training
+
+Loading real data (card catalog, ban lists, decks) is documented in
+`etl/README.md`. Running the models on that data — setup, the report-run
+commands, and what each run folder produces — is documented in `ml/README.md`;
+that package is owned and evolving under Reut's model-selection work, so this
+root README only points there rather than duplicating it.
+
+## Experiment tracking (MLflow)
+
+```powershell
+docker compose up -d mlflow   # http://localhost:5000
+```
+
+File-backed (no separate database) — enough for a 3-person team's training
+runs. `MLFLOW_TRACKING_URI` in `.env.example` points training scripts at it;
+unset, `mlflow` falls back to a local `./mlruns` folder instead. Nothing in
+`ml/` logs to it yet — wiring `mlflow.log_param`/`log_metric` calls into the
+training scripts is for whoever runs them next, not a repo-structure change.
+
 ## Status
 
 See `docs/project_management/work_plan.md` for what's done, in progress, or
