@@ -233,7 +233,7 @@ Ziv runs the schedule and advisor contact, sets up the engineering base, builds 
 
 1. Write §1 executive summary (\~1 page) once the results are frozen on 20 Dec. **[Not started — `Interim_Report_Template.md` §1 is still a `[TBD]` placeholder.]**
 2. Merge all sections by 27 Dec: one terminology list, numbered figures and tables, one reference list, cross-references. **[Not started — no merged draft exists, only the empty template.]**
-3. Build the appendices: architecture diagram, ERD and data dictionary, EDA figures, web screenshots, and the AI-assistance disclosure the guidelines require (slide 31). **[Not started — no appendix content has been assembled.]**
+3. Build the appendices: architecture diagram, ERD and data dictionary, EDA figures, web screenshots, and the AI-assistance disclosure the guidelines require (slide 31). **[Done — 18 Dec, `docs/reports/interim/sections/appendices_ziv.md`. A (architecture) reproduces §5.1's diagram; B (ERD + data dictionary) and C (EDA figures) point at David's already-delivered `docs/david/database.md` and `docs/david/phase_3/*.png` rather than duplicating them, so the appendix stays current with his work at merge time; D embeds the three existing web-slice screenshots; E discloses Ziv's own Claude Code usage and flags that Reut and David still need to add theirs before freeze.]**
 
 **Phase 5 – review and submit (28 Dec – 13 Jan, \~10 h)**
 
