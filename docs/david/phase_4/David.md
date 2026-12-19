@@ -39,13 +39,13 @@ We propose paired tasks using equivalent partial lists, with and without ranked 
 | Time to completion | Time each task from the first valid import to the first verified legal completion. Report the median and interquartile range, paired differences for finishers and counts of timeouts and withdrawals. |
 | Satisfaction | Ask “How satisfied were you with completing this deck?” after each task. Use a scale from 1 (very dissatisfied) to 5 (very satisfied). Report the distribution, median and response rate. |
 
-The feedback schema stores one verdict per user and item. Measuring exposure also requires a record of which items the player saw. Summarize repeated tasks within each player before comparing conditions. A player may accept familiar cards while struggling to finish, so interpret acceptance alongside completion and time. No player outcomes have been collected (DeckMind, 2026).
+These are proposed measures. The prototype returns recommendations without saving sessions or decisions. A study must record displayed items, verdicts, timed tasks and survey responses. Count one verdict per user and item. Summarize repeated tasks per player. No player outcomes have been collected (DeckMind, 2026).
 
 ## 4. Data and exploratory analysis
 
 ### 4.1 Two samples with different purposes
 
-The data support two questions. Which cards tend to occur together in community decks? How much of a recent competitive deck appears in that community pool? The first question concerns 206 undated lists. The second uses 100 lists from four North American Yu-Gi-Oh! Championship Series (YCS) events in 2026. We reserve those 100 lists for testing. Their composition can reveal gaps in card coverage before any performance claim is made.
+On 19 December we adopted Plan B for the interim report. Model experiments use 206 undated community lists. We compare their card coverage with 100 private test lists from four North American Yu-Gi-Oh! Championship Series (YCS) events in 2026. Neither this comparison nor the difference in card pools measures model performance or change over time.
 
 ### Keeping the competitive sample separate
 
@@ -57,7 +57,7 @@ All 100 selected lists also occur in the broader pool of 90,807 additional decks
 
 We used a fixed revision of the Yu-Gi-Oh! Decks data set (feregrino, n.d.) and the project’s 14,683-card catalogue (YGOPRODeck, n.d.-b). The import mapped alternate artwork identifiers to canonical card IDs, checked section membership and summed copies across sections. Of 245 community lists, 29 exceeded the Extra Deck limit and 10 exceeded copy limits. These groups did not overlap. The remaining 206 passed structural checks. All lack event dates, so we cannot establish historical eligibility.
 
-The original target was 300 dated decks with clear reuse terms. No source met both conditions. Under Plan B, code extracted event fields from structured lines in descriptions across 74 verified source files. We compared card identities and quantities in all three sections with published Top 32 lists and checked dates against event calendars (Konami, 2026c, 2026d, 2026e, 2026f). The original plan envisaged manual collection. Automated matching kept free text and player names out of the export.
+We collected 364 distinct 2025 tournament lists in private SQLite. Published lists matched 68 compositions, including 53 with a supported finish. Shared use remains unapproved. Separately, code extracted the 2026 sample from 74 source files and matched all three sections to published Top 32 lists (Konami, 2026c, 2026d, 2026e, 2026f). Both cohorts stay outside training. Names and free text were excluded.
 
 **Table 3. Competitive selection and applicable TCG rule dates in 2026**
 
@@ -129,9 +129,9 @@ Before a player study, document its purpose, applicable lawful basis, retention 
 
 ### Data rights and attribution
 
-The dataset credits YGOPRODeck and carries a CC BY-SA 3.0 label (feregrino, n.d.). Attribution and share-alike conditions apply to covered adaptations (Creative Commons, n.d.). The label alone cannot establish rights over third-party card text, artwork or tournament pages. Konami’s website terms warrant a separate review of scope (Konami, n.d.-a). The project requested clarification from Konami and YGOPRODeck on 15 December 2026. External permission remains unconfirmed. Keep the evaluation internal and use aggregate figures in the report.
+The dataset credits YGOPRODeck and carries a CC BY-SA 3.0 label (feregrino, n.d.). Covered adaptations require attribution and share-alike (Creative Commons, n.d.). Third-party content needs separate review (Konami, n.d.-a). Requests sent on 15 December were unanswered on 19 December. Report aggregates only. The 20 December cutoff does not confer permission.
 
-OpenAI Codex assisted with source discovery, data extraction, checks, charts and drafting. All reported deck counts come from the project exports.
+OpenAI Codex assisted with source searches, correspondence, data extraction, validation, code, figures, drafting and consistency checks. Counts come from project exports. No synthetic tournament results are reported.
 
 ---
 
