@@ -176,7 +176,7 @@ David secures a recent, dated, legally usable deck dataset, takes ownership of t
   - [x] Sent [permission requests](../david/phases_1_2/README.md) to Konami and YGOPRODeck on 15 Dec.
   - [x] Loaded the separate [100-deck test set](../david/phases_1_2/DATA_CARD.md) from four 2026 events into a private schema.
   - [x] Checked all 100 test decks for card IDs, section sizes, copies, release dates and historical restrictions. Excluded player identifiers from the import.
-  - [x] Prepared [local handoff packages](../david/phase_3/STATUS.md) for Reut and Ziv. Neither has been sent.
+  - [x] Delivered the report materials to Ziv through the repository. [Appendix B](../reports/interim/sections/appendices_ziv.md) references the ERD and data dictionary, and Appendix C includes all six EDA figures. The [ZIP packages](../david/phase_3/STATUS.md) remain local. No separate delivery is needed for the interim report.
   - [x] Screened all 364 records against available official coverage. The [audit](../david/ycs_2025/EVIDENCE.md) confirms 68 compositions, including 53 with a supported finish. Documentation and aggregate results merged in [PR #5](https://github.com/shemladavid/Final_Project/pull/5).
   - [x] **Permission follow-up closed on 20 Dec 2026 without external approval.** The 21 Dec recheck found no reply or delivery failure for either request. Keep the 364 decks in local SQLite and the 100 test decks in the private Neon schema. Neither cohort enters interim training. Review later replies separately. Shared loading or distribution requires applicable permissions and separate team approval.
 - [x] EDA v2 notebook and figures – 20 Dec *(delivered early, 15 Dec — `docs/david/phase_3/EDA_v2.ipynb`, figures, `FINDINGS.md`)*
@@ -185,7 +185,9 @@ David secures a recent, dated, legally usable deck dataset, takes ownership of t
 - [ ] Final revisions – 10 Jan
   - [x] Completed [12 independent review and preparation tasks](../david/phase_5/REVIEW.md) on 19 Dec, including the §5 data flow, §6 evaluation assumptions, product KPIs, appendices B–C and package integrity.
   - [x] Verified the 21 Dec updates to §§5, 8 and 9 and the inclusion of David’s AI disclosure in [Appendix E](../reports/interim/sections/appendices_ziv.md).
-  - [ ] Coordinate bias findings with Reut and review the three [remaining points for Ziv](../david/phase_3/STATUS.md) on date handling, YCS sources and DVC exclusions. The documentation package for Ziv awaits approval to send.
+  - [x] Sent Ziv [three follow-up points](../david/phase_3/STATUS.md) on date handling, YCS sources and DVC exclusions.
+  - [x] Shared [bias and imbalance findings](../david/phase_5/REUT.md#bias-and-imbalance) with Reut.
+  - [ ] Check how the team addressed the feedback in the assembled report and agree on the final interpretation of bias findings with Reut.
   - [ ] Check the assembled report against the source figures and resolve feedback on David’s sections by 10 Jan 2027.
 
 **Deferred data work.** The [311 remaining verification cases](../david/ycs_2025/EVIDENCE.md) depend on further official evidence. The [three missing restrictions](../david/phase_3/RULES.md) were reconfirmed on 19 Dec. Any shared correction requires separate approval. Neither task blocks the interim report.
@@ -195,7 +197,7 @@ David secures a recent, dated, legally usable deck dataset, takes ownership of t
 - Needs from Reut: data requirements v2 by 2 Dec.
 - Needs from Ziv: the database handover by 3 Dec; DVC ready for data snapshots by 6 Dec; the advisor's answer on training with the community corpus by 6 Dec.
 - Reut dependency lifted on 19 Dec under Plan B. The HF community corpus is available independently of the delayed tournament handoff.
-- Gives to Ziv: terms table (6 Dec), ERD, data dictionary and EDA figures (20 Dec).
+- Delivered to Ziv via the repository: terms table (6 Dec target), ERD, data dictionary and EDA figures (20 Dec target).
 - Plan B implemented for the interim report. The [100 test lists](../david/phases_1_2/DATA_CARD.md) were matched programmatically to published lists. [EDA](../david/phase_3/FINDINGS.md) compares them with 206 community decks. The separate [364-deck collection](../david/ycs_2025/DATA_CARD.md) is private and excluded from interim model experiments.
 
 ## Work plan – Ziv (Student C, Coordination, Integration & Reports)
