@@ -170,19 +170,25 @@ David secures a recent, dated, legally usable deck dataset, takes ownership of t
 - [x] Source and terms table – 6 Dec *(delivered late — `docs/david/phases_1_2/sources.csv`)*
 - [x] Historical ban lists loaded – 10 Dec *(10 historical snapshots, 2,230 restriction rows — §4.6)*
 - [ ] Dated tournament dataset in the database + data card – 13 Dec *(partial by design — the data card exists (`docs/david/data_card.md`), but the shared database's `tournaments` table is still empty as of 15 Dec; the 100-deck Plan B competitive cohort stays private per `AGENTS.md` pending external-use permissions, so this is the stated Plan B outcome, not the original 300-deck target)*
-  - [x] **19 Dec 2026 — Plan B active for the interim report.** The 13 Dec handoff slipped by more than three days. Reut can proceed now with the Hugging Face community sample. No tournament delivery is required for her interim experiments. The original shared upload remains deferred. See [§4.2](../reports/interim/sections/04_data_david.md) and reflect the same limitation in §9.
+  - [x] **Interim data requirement met through Plan B on 19 Dec 2026.** The interim experiments use the undated HF community sample. The original shared tournament import is deferred and does not block Reut. [§4.2](../reports/interim/sections/04_data_david.md) and the [§9 risk register](risk_register.md) record this decision.
   - [x] **16 Dec update — local collection target reached.** Loaded 364 distinct dated decks from 16 YCS events into a private SQLite database, checked historical limits and release dates, and exported the [2025 data card](../david/ycs_2025/DATA_CARD.md). The 100-deck 2026 test set remains separate.
   - [x] Completed the [database handover](../../etl/README.md) with Ziv and took ownership of the data layer.
-  - [x] Sent [permission requests](../david/phases_1_2/README.md) to Konami and YGOPRODeck. External approval remains pending.
+  - [x] Sent [permission requests](../david/phases_1_2/README.md) to Konami and YGOPRODeck on 15 Dec.
   - [x] Loaded the separate [100-deck test set](../david/phases_1_2/DATA_CARD.md) from four 2026 events into a private schema.
   - [x] Checked all 100 test decks for card IDs, section sizes, copies, release dates and historical restrictions. Excluded player identifiers from the import.
   - [x] Prepared [local handoff packages](../david/phase_3/STATUS.md) for Reut and Ziv. Neither has been sent.
   - [x] Screened all 364 records against available official coverage. The [audit](../david/ycs_2025/EVIDENCE.md) confirms 68 compositions, including 53 with a supported finish. Documentation and aggregate results merged in [PR #5](https://github.com/shemladavid/Final_Project/pull/5).
-  - [ ] **Permission follow-up through 20 Dec 2026 (results freeze).** No reply or delivery failure found for either 15 Dec request as of 19 Dec. Without explicit permission covering the proposed use by the cutoff, record it as unapproved for the interim report. Review later replies separately. Keep the 364 decks in local SQLite and the 100 test decks in the separate private schema. No shared upload or distribution without applicable permissions and separate team approval.
+  - [x] **Permission follow-up closed on 20 Dec 2026 without external approval.** The 21 Dec recheck found no reply or delivery failure for either request. Keep the 364 decks in local SQLite and the 100 test decks in the private Neon schema. Neither cohort enters interim training. Review later replies separately. Shared loading or distribution requires applicable permissions and separate team approval.
 - [x] EDA v2 notebook and figures – 20 Dec *(delivered early, 15 Dec — `docs/david/phase_3/EDA_v2.ipynb`, figures, `FINDINGS.md`)*
 - [x] ERD + data dictionary – 20 Dec *(delivered early, 15 Dec — `docs/david/phase_3/private_erd.png`, `private_dictionary.csv`, plus the shared `docs/david/database.md` appendix)*
 - [x] Draft §2 (tools), §3 (use case, KPIs), §4, §7 (fairness, privacy) – 27 Dec *(delivered early, 15 Dec — all 8 subtasks done per `docs/david/phase_3/STATUS.md`; combined into `docs/david/phase_4/David.md`/`.pdf`/`.docx`, self-checked against the guidelines in `docs/david/phase_4/CHECK.md`)*
 - [ ] Final revisions – 10 Jan
+  - [x] Completed [12 independent review and preparation tasks](../david/phase_5/REVIEW.md) on 19 Dec, including the §5 data flow, §6 evaluation assumptions, product KPIs, appendices B–C and package integrity.
+  - [x] Verified the 21 Dec updates to §§5, 8 and 9 and the inclusion of David’s AI disclosure in [Appendix E](../reports/interim/sections/appendices_ziv.md).
+  - [ ] Coordinate bias findings with Reut and review the three [remaining points for Ziv](../david/phase_3/STATUS.md) on date handling, YCS sources and DVC exclusions. The documentation package for Ziv awaits approval to send.
+  - [ ] Check the assembled report against the source figures and resolve feedback on David’s sections by 10 Jan 2027.
+
+**Deferred data work.** The [311 remaining verification cases](../david/ycs_2025/EVIDENCE.md) depend on further official evidence. The [three missing restrictions](../david/phase_3/RULES.md) were reconfirmed on 19 Dec. Any shared correction requires separate approval. Neither task blocks the interim report.
 
 ### Dependencies
 
