@@ -16,21 +16,24 @@ template's Appendix A entry.
 flowchart LR
   subgraph SRC["Sources"]
     HF[Hugging Face<br/>yugioh-decks]
+    YGOCAT[YGOPRODeck API v7<br/>card catalogue · already loaded]
     BAN[Konami F&amp;L list<br/>·CSV template]
-    MORE[["4 more sources planned:<br/>YGOPRODeck API, YCS decklists,<br/>tournament archive, YGOResources"]]:::planned
+    MORE[["4 more planned: an automated<br/>YGOPRODeck/YCS decklist feed,<br/>tournament archive, YGOResources —<br/>none automated yet"]]:::planned
   end
 
   subgraph ETL["ETL loaders · etl/loaders/*.py, run by hand"]
     LOAD["load_cards.py<br/>load_decks.py<br/>load_banlists.py"]
   end
 
-  RAW[("raw_payloads<br/>content-hash dedup")]
-  QUALITY[("ingestion_runs +<br/>data_quality_issues")]
-  PG[("PostgreSQL · Neon<br/>cards, decks, deck_cards,<br/>banlists, banlist_entries")]
+  subgraph PGBOX["PostgreSQL · Neon"]
+    PG[("cards, decks, deck_cards,<br/>tournaments, banlists,<br/>banlist_entries")]
+    RAW[("raw_payloads<br/>content-hash dedup")]
+    QUALITY[("ingestion_runs +<br/>data_quality_issues")]
+  end
 
   subgraph MLTRAIN["ML training · offline, run by hand"]
-    EXPORT["export_decks.py"]
-    PREP["preprocessing/decks.py"]
+    EXPORT["export_decks.py · joins tournaments<br/>via tournament_id (event_date vs.<br/>tournaments.start_date), legality flags"]
+    PREP["preprocessing/decks.py<br/>legal-only + Main-section filter"]
     TRAIN["training/item2vec.py<br/>+ baselines.py"]
     EVAL["evaluation/evaluate.py<br/>metrics + significance"]
     CLUSTER["clustering/cluster_decks.py"]
@@ -43,29 +46,37 @@ flowchart LR
   subgraph BACKEND["Backend API · FastAPI, backend/app"]
     ROUTES["routes"]
     SVC["services: recommendation,<br/>legality, card"]
-    ENGINE["ml.engine.recommender<br/>Item2Vec, falls back to<br/>co-occurrence baseline"]
+    ENGINE["ml.engine.recommender<br/>Item2Vec, falls back to a<br/>co-occurrence baseline —<br/>the experimental hybrid score<br/>is not wired in here"]
     ROUTES --> SVC --> ENGINE
   end
 
   WEBAPP["React + Vite · web/"]
 
-  PLANNED[["Planned, not built:<br/>auth/JWT, Redis job queue, MLflow,<br/>object storage/CDN, recommendation_runs<br/>persistence, DAE/LightGCN/ranker/SHAP"]]:::planned
+  MLFLOW[["MLflow tracking service<br/>configured (docker-compose) —<br/>no training run logs to it yet"]]:::configured
+
+  PRIVATE[["Private, outside this pipeline:<br/>100-deck Neon test schema +<br/>364-deck SQLite audit — never<br/>exported, trained on or served"]]:::private
+
+  PLANNED[["Planned, not built:<br/>auth/JWT, Redis job queue,<br/>object storage/CDN, recommendation_runs<br/>persistence, DAE/LightGCN/ranker/SHAP"]]:::planned
 
   HF --> LOAD
+  YGOCAT --> LOAD
   BAN --> LOAD
   LOAD --> RAW --> PG
-  LOAD --> QUALITY
+  LOAD --> QUALITY --> PG
   PG --> EXPORT
   TRAIN --> MODELFILE --> ENGINE
   SVC --> PG
   WEBAPP <--> ROUTES
 
   classDef planned fill:#f4f4f4,stroke:#999,stroke-dasharray: 4 4,color:#888;
+  classDef configured fill:#eef3fb,stroke:#6a8fc2,stroke-dasharray: 2 2,color:#345;
+  classDef private fill:#fdecec,stroke:#c66,stroke-dasharray: 2 2,color:#833;
 ```
 
 *Figure A1. The system as it runs today — sources → ETL → PostgreSQL → offline
 training → backend API → web client. Dashed grey boxes are 4 Nov plan items not
-yet built.*
+yet built; the dashed blue box is configured infrastructure not yet logging
+anything; the dashed red box is private data that never enters this pipeline.*
 
 ## Appendix B — ERD and data dictionary
 
@@ -103,11 +114,15 @@ equal-size resampling, community vs. YCS.*
 
 ![Community co-occurrence, top 30 cards](../../../david/phase_3/pairs_Community.png)
 
-*Figure C5. Co-occurrence heatmap, top 30 Main cards, community sample.*
+*Figure C5. Co-occurrence heatmap, top 30 Main cards, community sample — each
+cell is the percentage of decks containing both cards; the diagonal gives
+each card's own prevalence.*
 
 ![YCS co-occurrence, top 30 cards](../../../david/phase_3/pairs_YCS.png)
 
-*Figure C6. Co-occurrence heatmap, top 30 Main cards, YCS sample.*
+*Figure C6. Co-occurrence heatmap, top 30 Main cards, YCS sample — each cell
+is the percentage of decks containing both cards; the diagonal gives each
+card's own prevalence.*
 
 ## Appendix D — Web slice screenshots
 
@@ -134,6 +149,20 @@ assistant, throughout Phases 1–4 of his own work — repository scaffolding
 this appendix, and auditing `work_plan.md` for stale or inconsistent status
 claims. All AI-drafted text and code was reviewed, checked against the
 running system or the underlying data, and edited by Ziv before being
-committed; no AI output was merged unreviewed. This entry covers Ziv's work
-only — Reut and David should each add their own AI-assistance disclosure
-here (or confirm they used none) before the content freeze.
+committed; no AI output was merged unreviewed.
+
+David used OpenAI Codex to help locate sources, prepare and send two
+permission requests with his approval, extract and clean data, check
+historical restrictions, compare deck lists with official publications,
+generate exploratory figures and draft his report sections. He also used it
+to review data consistency across chapters and check the handoff files. The
+review used database queries, saved exports, source checksums and
+comparisons with published lists. Synthetic fixtures were used for software
+checks only; no synthetic tournament results were reported, and the private
+tournament records were excluded from model training. This draft does not
+attest to an independent human review of every generated line
+(`docs/david/phase_5/APPENDIX_E.md`).
+
+These two entries cover Ziv's and David's work only — Reut should add her
+own AI-assistance disclosure here (or confirm she used none) before the
+content freeze.
