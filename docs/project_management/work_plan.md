@@ -186,8 +186,9 @@ David secures a recent, dated, legally usable deck dataset, takes ownership of t
   - [x] Completed [12 independent review and preparation tasks](../david/phase_5/REVIEW.md) on 19 Dec, including the §5 data flow, §6 evaluation assumptions, product KPIs, appendices B–C and package integrity.
   - [x] Verified the 21 Dec updates to §§5, 8 and 9 and the inclusion of David’s AI disclosure in [Appendix E](../reports/interim/sections/appendices_ziv.md).
   - [x] Sent Ziv [three follow-up points](../david/phase_3/STATUS.md) on date handling, YCS sources and DVC exclusions.
+  - [x] Verified [Ziv’s three fixes](https://github.com/DeckMind-Team/Final_Project/commit/742271a) on 21 Dec 2026. Checked date handling in §5 and Appendix A, YCS sources for both cohorts and the three `.dvcignore` patterns (static review only).
   - [x] Shared [bias and imbalance findings](../david/phase_5/REUT.md#bias-and-imbalance) with Reut.
-  - [ ] Check how the team addressed the feedback in the assembled report and agree on the final interpretation of bias findings with Reut.
+  - [ ] Check how the assembled report addresses bias and imbalance and agree on the final interpretation with Reut.
   - [ ] Check the assembled report against the source figures and resolve feedback on David’s sections by 10 Jan 2027.
 
 **Deferred data work.** The [311 remaining verification cases](../david/ycs_2025/EVIDENCE.md) depend on further official evidence. The [three missing restrictions](../david/phase_3/RULES.md) were reconfirmed on 19 Dec. Any shared correction requires separate approval. Neither task blocks the interim report.
