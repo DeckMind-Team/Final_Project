@@ -32,7 +32,7 @@ flowchart LR
   end
 
   subgraph MLTRAIN["ML training · offline, run by hand"]
-    EXPORT["export_decks.py · joins tournaments<br/>via tournament_id (event_date vs.<br/>tournaments.start_date), legality flags"]
+    EXPORT["export_decks.py · joins tournaments<br/>via tournament_id, exports<br/>decks.event_date, legality flags"]
     PREP["preprocessing/decks.py<br/>legal-only + Main-section filter"]
     TRAIN["training/item2vec.py<br/>+ baselines.py"]
     EVAL["evaluation/evaluate.py<br/>metrics + significance"]
