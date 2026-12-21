@@ -17,21 +17,24 @@ verified live against the hosted database on 9 and 14 Dec.
 flowchart LR
   subgraph SRC["Sources"]
     HF[Hugging Face<br/>yugioh-decks]
+    YGOCAT[YGOPRODeck API v7<br/>card catalogue · already loaded]
     BAN[Konami F&amp;L list<br/>·CSV template]
-    MORE[["4 more sources planned:<br/>YGOPRODeck API, YCS decklists,<br/>tournament archive, YGOResources"]]:::planned
+    MORE[["4 more planned: an automated<br/>YGOPRODeck/YCS decklist feed,<br/>tournament archive, YGOResources —<br/>none automated yet"]]:::planned
   end
 
   subgraph ETL["ETL loaders · etl/loaders/*.py, run by hand"]
     LOAD["load_cards.py<br/>load_decks.py<br/>load_banlists.py"]
   end
 
-  RAW[("raw_payloads<br/>content-hash dedup")]
-  QUALITY[("ingestion_runs +<br/>data_quality_issues")]
-  PG[("PostgreSQL · Neon<br/>cards, decks, deck_cards,<br/>banlists, banlist_entries")]
+  subgraph PGBOX["PostgreSQL · Neon"]
+    PG[("cards, decks, deck_cards,<br/>tournaments, banlists,<br/>banlist_entries")]
+    RAW[("raw_payloads<br/>content-hash dedup")]
+    QUALITY[("ingestion_runs +<br/>data_quality_issues")]
+  end
 
   subgraph MLTRAIN["ML training · offline, run by hand"]
-    EXPORT["export_decks.py"]
-    PREP["preprocessing/decks.py"]
+    EXPORT["export_decks.py · joins tournaments<br/>via tournament_id (event_date vs.<br/>tournaments.start_date), legality flags"]
+    PREP["preprocessing/decks.py<br/>legal-only + Main-section filter"]
     TRAIN["training/item2vec.py<br/>+ baselines.py"]
     EVAL["evaluation/evaluate.py<br/>metrics + significance"]
     CLUSTER["clustering/cluster_decks.py"]
@@ -44,25 +47,48 @@ flowchart LR
   subgraph BACKEND["Backend API · FastAPI, backend/app"]
     ROUTES["routes"]
     SVC["services: recommendation,<br/>legality, card"]
-    ENGINE["ml.engine.recommender<br/>Item2Vec, falls back to<br/>co-occurrence baseline"]
+    ENGINE["ml.engine.recommender<br/>Item2Vec, falls back to a<br/>co-occurrence baseline —<br/>the experimental hybrid score<br/>is not wired in here"]
     ROUTES --> SVC --> ENGINE
   end
 
   WEBAPP["React + Vite · web/"]
 
-  PLANNED[["Planned, not built:<br/>auth/JWT, Redis job queue, MLflow,<br/>object storage/CDN, recommendation_runs<br/>persistence, DAE/LightGCN/ranker/SHAP"]]:::planned
+  MLFLOW[["MLflow tracking service<br/>configured (docker-compose) —<br/>no training run logs to it yet"]]:::configured
+
+  PRIVATE[["Private, outside this pipeline:<br/>100-deck Neon test schema +<br/>364-deck SQLite audit — never<br/>exported, trained on or served"]]:::private
+
+  PLANNED[["Planned, not built:<br/>auth/JWT, Redis job queue,<br/>object storage/CDN, recommendation_runs<br/>persistence, DAE/LightGCN/ranker/SHAP"]]:::planned
 
   HF --> LOAD
+  YGOCAT --> LOAD
   BAN --> LOAD
   LOAD --> RAW --> PG
-  LOAD --> QUALITY
+  LOAD --> QUALITY --> PG
   PG --> EXPORT
   TRAIN --> MODELFILE --> ENGINE
   SVC --> PG
   WEBAPP <--> ROUTES
 
   classDef planned fill:#f4f4f4,stroke:#999,stroke-dasharray: 4 4,color:#888;
+  classDef configured fill:#eef3fb,stroke:#6a8fc2,stroke-dasharray: 2 2,color:#345;
+  classDef private fill:#fdecec,stroke:#c66,stroke-dasharray: 2 2,color:#833;
 ```
+
+The YGOPRODeck catalogue (card metadata, via the API v7 client in `load_cards.py`) is
+already loaded and running; what remains planned is an automated feed of YGOPRODeck or
+YCS decklists, which is a different, not-yet-built integration. Published YCS lists were
+used only for David's private 2025 audit (`docs/david/ycs_2025/`), not through this
+pipeline. `export_decks.py` joins `decks` to `tournaments` on `tournament_id`, comparing
+`decks.event_date` against `tournaments.start_date`; the shared `tournaments` table held
+zero rows as of 19 Dec, so every exported deck so far is from the community source. The
+100-deck private Neon test schema and the 364-deck private SQLite audit are deliberately
+outside this diagram's export → training → serving path (red, dashed) — they support
+descriptive comparison and testing only, never a reported model result. `legality_service`
+checks a deck against the latest stored format list and assumes 3 copies of a card with no
+banlist entry; it does not look up a historical, date-specific list, so the current UI
+cannot promise an exported deck was legal *at a given past event*. MLflow runs as a
+configured `docker-compose` service (blue, dashed) but nothing in `ml/` logs to it yet —
+configured is not the same claim as "tracked".
 
 ## 5.2 Design decisions
 
