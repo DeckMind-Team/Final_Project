@@ -1,3 +1,9 @@
 # Add patterns of files dvc should ignore, which could improve
 # the performance. Learn more at
 # https://dvc.org/doc/user-guide/dvcignore
+
+# Private exports and audits, kept out of shared DVC tracking
+# (see §8 Engineering and docs/david/phase_5/REVIEW.md#private-storage)
+data/exports/david_*
+*.sqlite
+docs/david/**/delivery/*.zip

@@ -33,7 +33,7 @@ flowchart LR
   end
 
   subgraph MLTRAIN["ML training · offline, run by hand"]
-    EXPORT["export_decks.py · joins tournaments<br/>via tournament_id (event_date vs.<br/>tournaments.start_date), legality flags"]
+    EXPORT["export_decks.py · joins tournaments<br/>via tournament_id, exports<br/>decks.event_date, legality flags"]
     PREP["preprocessing/decks.py<br/>legal-only + Main-section filter"]
     TRAIN["training/item2vec.py<br/>+ baselines.py"]
     EVAL["evaluation/evaluate.py<br/>metrics + significance"]
@@ -77,10 +77,11 @@ flowchart LR
 The YGOPRODeck catalogue (card metadata, via the API v7 client in `load_cards.py`) is
 already loaded and running; what remains planned is an automated feed of YGOPRODeck or
 YCS decklists, which is a different, not-yet-built integration. Published YCS lists were
-used only for David's private 2025 audit (`docs/david/ycs_2025/`), not through this
-pipeline. `export_decks.py` joins `decks` to `tournaments` on `tournament_id`, comparing
-`decks.event_date` against `tournaments.start_date`; the shared `tournaments` table held
-zero rows as of 19 Dec, so every exported deck so far is from the community source. The
+used for David's private audits of both the 2025 dataset (`docs/david/ycs_2025/`) and the
+100-deck 2026 sample (`docs/david/phases_1_2/`), not through this pipeline. `export_decks.py`
+joins `decks` to `tournaments` on `tournament_id` and exports `decks.event_date` as-is — it
+does not compare that date against `tournaments.start_date`; the shared `tournaments` table
+held zero rows as of 19 Dec, so every exported deck so far is from the community source. The
 100-deck private Neon test schema and the 364-deck private SQLite audit are deliberately
 outside this diagram's export → training → serving path (red, dashed) — they support
 descriptive comparison and testing only, never a reported model result. `legality_service`
