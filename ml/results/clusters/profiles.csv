@@ -1,0 +1,18 @@
+cluster,size,top_label,signature_cards
+-1,14,Madolche,
+0,31,Zoodiac,"Terraforming (52%, lift 2.6)"
+1,21,Metalfoes,
+2,5,Deskbot,"Deskbot 005 (100%, lift 41.2); Deskbot 007 (100%, lift 41.2); Deskbot 008 (100%, lift 41.2); Deskbot 006 (100%, lift 41.2); Deskbot 004 (100%, lift 41.2); Deskbot 002 (100%, lift 41.2); Deskbot 009 (60%, lift 41.2); Machine Duplication (100%, lift 34.3)"
+3,13,Blue-Eyes,"Blue-Eyes Chaos MAX Dragon (62%, lift 15.8); Blue-Eyes Alternative White Dragon (77%, lift 15.8); The Melody of Awakening Dragon (54%, lift 15.8); Chaos Form (54%, lift 15.8); Maiden with Eyes of Blue (54%, lift 15.8); The White Stone of Ancients (77%, lift 14.4); Blue-Eyes White Dragon (85%, lift 13.4); Return of the Dragon Lords (69%, lift 13.0)"
+4,10,Red-Eyes,"Hieratic Dragon of Su (50%, lift 20.6); Hieratic Dragon of Tefnuit (50%, lift 20.6); Hieratic Seal of Convocation (50%, lift 20.6); Red-Eyes Fusion (50%, lift 17.2); Labradorite Dragon (50%, lift 14.7); Red-Eyes Black Dragon (50%, lift 14.7); Summoned Skull (50%, lift 12.9); Red-Eyes Darkness Metal Dragon (70%, lift 12.0)"
+5,9,Paleozoic,"Shiranui Spiritmaster (56%, lift 22.9); Zombie Master (56%, lift 22.9); Goblin Zombie (67%, lift 22.9); Mezuki (78%, lift 20.0); Shiranui Solitaire (67%, lift 19.6); Uni-Zombie (56%, lift 19.1); Book of Life (56%, lift 19.1); Plaguespreader Zombie (56%, lift 12.7)"
+6,8,Lightsworn,"Solar Recharge (50%, lift 25.8); Lyla, Lightsworn Sorceress (50%, lift 25.8); Lumina, Lightsworn Summoner (62%, lift 25.8); Raiden, Hand of the Lightsworn (62%, lift 21.5); Charge of the Light Brigade (62%, lift 21.5); Toy Vendor (50%, lift 20.6); Fluffal Bear (50%, lift 20.6); Fluffal Wings (50%, lift 20.6)"
+7,11,Amazoness,"Reinforcement of the Army (55%, lift 5.4)"
+8,9,Dark Magician,"Dark Magical Circle (56%, lift 22.9); Eternal Soul (56%, lift 22.9); Magician's Rod (56%, lift 22.9); Magician of Dark Illusion (56%, lift 22.9); Magician Navigation (56%, lift 22.9); Dark Magic Attack (67%, lift 22.9); Dark Magician (78%, lift 20.0)"
+9,12,Frog,"Quickdraw Synchron (50%, lift 14.7); One for One (75%, lift 7.0); Foolish Burial (58%, lift 2.4); Maxx ""C"" (50%, lift 2.4)"
+10,21,ABC,"Twin Twisters (67%, lift 2.0); Raigeki (71%, lift 1.7)"
+11,6,Burning Abyss,"Graff, Malebranche of the Burning Abyss (50%, lift 34.3); Farfa, Malebranche of the Burning Abyss (83%, lift 28.6); Scarm, Malebranche of the Burning Abyss (67%, lift 27.5); Tour Guide From the Underworld (50%, lift 25.8); Allure of Darkness (50%, lift 4.7); Foolish Burial (50%, lift 2.1); Solemn Warning (50%, lift 1.8); Twin Twisters (50%, lift 1.5)"
+12,5,Monarch,"Tenacity of the Monarchs (80%, lift 41.2); Pantheism of the Monarchs (80%, lift 41.2); Ehther the Heavenly Monarch (80%, lift 41.2); The Prime Monarch (60%, lift 41.2); Domain of the True Monarchs (60%, lift 41.2); Erebus the Underworld Monarch (80%, lift 33.0); Eidos the Underworld Squire (60%, lift 30.9); The Monarchs Stormforth (80%, lift 13.7)"
+13,9,Umi,"Silent Angler (56%, lift 22.9); Moray of Greed (89%, lift 20.3); Instant Fusion (56%, lift 3.3); Solemn Warning (67%, lift 2.4); Solemn Strike (56%, lift 2.1); Twin Twisters (67%, lift 2.0); Raigeki (67%, lift 1.6)"
+14,14,Greed,"Pot of Duality (57%, lift 4.5); Raigeki (57%, lift 1.4)"
+15,8,Exodia,"Cup of Ace (62%, lift 21.5); Dark World Dealings (62%, lift 14.3); Hand Destruction (62%, lift 12.9); One Day of Peace (75%, lift 7.7); Trade-In (50%, lift 5.4); Pot of Duality (62%, lift 5.0); Upstart Goblin (50%, lift 2.3)"

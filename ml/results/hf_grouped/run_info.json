@@ -1,0 +1,121 @@
+{
+  "run_at": "2026-12-22T12:40:07+00:00",
+  "args": {
+    "decks": "/Users/reuteshkoli/Desktop/deckmind_report_runs/output/data/decks_export.csv",
+    "banlist": "/Users/reuteshkoli/Desktop/deckmind_report_runs/output/data/banlists.csv",
+    "source": [
+      "Hugging Face yugioh-decks"
+    ],
+    "split": "grouped",
+    "seeds": 5,
+    "k": [
+      10,
+      20
+    ],
+    "mask_frac": 0.2,
+    "jaccard": 0.7,
+    "models": [
+      "popularity",
+      "cooccurrence",
+      "archetype",
+      "item2vec",
+      "item2vec_hybrid"
+    ],
+    "baseline": "cooccurrence",
+    "item2vec_backend": "auto",
+    "tune": true,
+    "include_illegal": false,
+    "out": "/Users/reuteshkoli/Desktop/deckmind_report_runs/output/hf_grouped"
+  },
+  "decks_file_sha256": "fee2aaeb1b3c70667a7deb503b5b61570321f0bb4047e54554fc27898e3c1a01",
+  "n_decks": 206,
+  "n_groups": 202,
+  "n_cards": 1781,
+  "sources": {
+    "Hugging Face yugioh-decks": 206
+  },
+  "date_range": [
+    "None",
+    "None"
+  ],
+  "splits": [
+    {
+      "seed": 0,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=0"
+    },
+    {
+      "seed": 1,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=1"
+    },
+    {
+      "seed": 2,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=2"
+    },
+    {
+      "seed": 3,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=3"
+    },
+    {
+      "seed": 4,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=4"
+    }
+  ],
+  "chosen_params": {
+    "popularity": {},
+    "cooccurrence": {
+      "normalize": "cosine"
+    },
+    "archetype": {},
+    "item2vec": {
+      "dim": 32,
+      "neg_shift": 1.0
+    },
+    "item2vec_hybrid": {
+      "alpha": 0.25
+    }
+  },
+  "item2vec_backend": "gensim",
+  "timing": {
+    "popularity": {
+      "fit_s_mean": 0.00018653319566510617,
+      "ms_per_deck": 0.2705694465354706
+    },
+    "cooccurrence": {
+      "fit_s_mean": 0.0033542249992024155,
+      "ms_per_deck": 0.29941027984023094
+    },
+    "archetype": {
+      "fit_s_mean": 0.0008552999992389232,
+      "ms_per_deck": 0.3300808399217203
+    },
+    "item2vec": {
+      "fit_s_mean": 0.25860414159251377,
+      "ms_per_deck": 0.13988166659449536
+    },
+    "item2vec_hybrid": {
+      "fit_s_mean": 0.3322740083967801,
+      "ms_per_deck": 0.6277102666596571
+    }
+  },
+  "machine": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "processor": "arm",
+    "cpus": 10,
+    "python": "3.12.16"
+  }
+}

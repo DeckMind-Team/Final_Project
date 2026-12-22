@@ -1,0 +1,134 @@
+{
+  "recall20_baseline_mean": 0.35778571428571426,
+  "recall20_baseline_sd_across_seeds": 0.0885915182456213,
+  "recall20_baseline_ci95": 0.11000089875179986,
+  "delta": 0.495221104187941,
+  "delta_rule": "max(10%, 2*s_B/Recall@20(B))",
+  "target_recall20_model": 0.5349687507769569,
+  "cooc_vs_popularity_rel_gain_pct": 149.11676398533777,
+  "cooc_missed_share_pct": 64.22142857142858,
+  "item2vec_backend": "gensim",
+  "timing": {
+    "popularity": {
+      "fit_s_mean": 0.00018653319566510617,
+      "ms_per_deck": 0.2705694465354706
+    },
+    "cooccurrence": {
+      "fit_s_mean": 0.0033542249992024155,
+      "ms_per_deck": 0.29941027984023094
+    },
+    "archetype": {
+      "fit_s_mean": 0.0008552999992389232,
+      "ms_per_deck": 0.3300808399217203
+    },
+    "item2vec": {
+      "fit_s_mean": 0.25860414159251377,
+      "ms_per_deck": 0.13988166659449536
+    },
+    "item2vec_hybrid": {
+      "fit_s_mean": 0.3322740083967801,
+      "ms_per_deck": 0.6277102666596571
+    }
+  },
+  "chosen_params": {
+    "popularity": {},
+    "cooccurrence": {
+      "normalize": "cosine"
+    },
+    "archetype": {},
+    "item2vec": {
+      "dim": 32,
+      "neg_shift": 1.0
+    },
+    "item2vec_hybrid": {
+      "alpha": 0.25
+    }
+  },
+  "n_decks": 206,
+  "n_groups": 202,
+  "splits": [
+    {
+      "seed": 0,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=0"
+    },
+    {
+      "seed": 1,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=1"
+    },
+    {
+      "seed": 2,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=2"
+    },
+    {
+      "seed": 3,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=3"
+    },
+    {
+      "seed": 4,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=4"
+    }
+  ],
+  "decks_file_sha256": "fee2aaeb1b3c70667a7deb503b5b61570321f0bb4047e54554fc27898e3c1a01",
+  "recall20_by_model": {
+    "archetype": 0.3380793650793651,
+    "cooccurrence": 0.35778571428571426,
+    "item2vec": 0.22930952380952382,
+    "item2vec_hybrid": 0.3407010582010582,
+    "popularity": 0.1436216931216931
+  },
+  "target_check": {
+    "archetype": {
+      "recall20": 0.3380793650793651,
+      "rel_gain_pct": -5.507863623255908,
+      "meets_delta": false,
+      "p_holm": 0.20412671293050477,
+      "significant": false
+    },
+    "item2vec": {
+      "recall20": 0.22930952380952382,
+      "rel_gain_pct": -35.9086976775138,
+      "meets_delta": false,
+      "p_holm": 4.03031515789548e-09,
+      "significant": true
+    },
+    "item2vec_hybrid": {
+      "recall20": 0.3407010582010582,
+      "rel_gain_pct": -4.775108508388591,
+      "meets_delta": false,
+      "p_holm": 0.22078827583443272,
+      "significant": false
+    },
+    "popularity": {
+      "recall20": 0.1436216931216931,
+      "rel_gain_pct": -59.858181199766356,
+      "meets_delta": false,
+      "p_holm": 7.310366487516878e-11,
+      "significant": true
+    }
+  },
+  "clusters": {
+    "n_decks": 206,
+    "reduction": "umap",
+    "item2vec_backend": "gensim",
+    "min_cluster_size": 5,
+    "n_clusters": 16,
+    "noise_share": 0.06796116504854366,
+    "silhouette_non_noise": 0.6380172967910767,
+    "dbcv": 0.5984226767013867
+  }
+}

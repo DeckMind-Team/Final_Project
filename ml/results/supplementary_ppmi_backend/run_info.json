@@ -1,0 +1,109 @@
+{
+  "run_at": "2026-12-22T12:41:48+00:00",
+  "args": {
+    "decks": "/home/claude/real/output/data/decks_export.csv",
+    "banlist": "/home/claude/real/output/data/banlists.csv",
+    "source": [
+      "Hugging Face yugioh-decks"
+    ],
+    "split": "grouped",
+    "seeds": 5,
+    "k": [
+      10,
+      20
+    ],
+    "mask_frac": 0.2,
+    "jaccard": 0.7,
+    "models": [
+      "cooccurrence",
+      "item2vec",
+      "item2vec_hybrid"
+    ],
+    "baseline": "cooccurrence",
+    "item2vec_backend": "ppmi",
+    "tune": true,
+    "include_illegal": false,
+    "out": "/home/claude/real/supp_ppmi"
+  },
+  "decks_file_sha256": "fee2aaeb1b3c70667a7deb503b5b61570321f0bb4047e54554fc27898e3c1a01",
+  "n_decks": 206,
+  "n_groups": 202,
+  "n_cards": 1781,
+  "sources": {
+    "Hugging Face yugioh-decks": 206
+  },
+  "date_range": [
+    "None",
+    "None"
+  ],
+  "splits": [
+    {
+      "seed": 0,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=0"
+    },
+    {
+      "seed": 1,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=1"
+    },
+    {
+      "seed": 2,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=2"
+    },
+    {
+      "seed": 3,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=3"
+    },
+    {
+      "seed": 4,
+      "train": 145,
+      "val": 31,
+      "test": 30,
+      "note": "grouped seed=4"
+    }
+  ],
+  "chosen_params": {
+    "cooccurrence": {
+      "normalize": "cosine"
+    },
+    "item2vec": {
+      "dim": 64,
+      "neg_shift": 1.0
+    },
+    "item2vec_hybrid": {
+      "alpha": 0.75
+    }
+  },
+  "item2vec_backend": "ppmi",
+  "timing": {
+    "cooccurrence": {
+      "fit_s_mean": 0.008956271399998172,
+      "ms_per_deck": 0.4448404933332976
+    },
+    "item2vec": {
+      "fit_s_mean": 0.025052851800001007,
+      "ms_per_deck": 0.22807137999995084
+    },
+    "item2vec_hybrid": {
+      "fit_s_mean": 0.027826918600000285,
+      "ms_per_deck": 1.261229559999985
+    }
+  },
+  "machine": {
+    "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpus": 2,
+    "python": "3.13.18"
+  }
+}

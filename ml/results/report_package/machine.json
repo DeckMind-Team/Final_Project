@@ -1,0 +1,19 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.16",
+  "logical_cpus": 10,
+  "cpu_model": "Apple M4",
+  "gpu": "none (CPU only)",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "gensim": "4.4.0",
+    "umap-learn": "0.6.1",
+    "hdbscan": "0.8.44",
+    "matplotlib": "3.11.2"
+  },
+  "ram_gb": 16.0,
+  "device": "MacBook Air"
+}

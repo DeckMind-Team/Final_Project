@@ -1,0 +1,10 @@
+{
+  "n_decks": 206,
+  "reduction": "umap",
+  "item2vec_backend": "gensim",
+  "min_cluster_size": 5,
+  "n_clusters": 16,
+  "noise_share": 0.06796116504854366,
+  "silhouette_non_noise": 0.6380172967910767,
+  "dbcv": 0.5984226767013867
+}

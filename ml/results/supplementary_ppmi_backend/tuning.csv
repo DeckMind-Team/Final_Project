@@ -1,0 +1,12 @@
+model,params,val_recall@20
+cooccurrence,"{""normalize"": ""count""}",0.2956989247311827
+cooccurrence,"{""normalize"": ""cosine""}",0.37284946236559136
+item2vec,"{""dim"": 32, ""neg_shift"": 1.0}",0.2973118279569893
+item2vec,"{""dim"": 32, ""neg_shift"": 5.0}",0.2661290322580645
+item2vec,"{""dim"": 64, ""neg_shift"": 1.0}",0.35053763440860214
+item2vec,"{""dim"": 64, ""neg_shift"": 5.0}",0.28225806451612906
+item2vec,"{""dim"": 128, ""neg_shift"": 1.0}",0.34811827956989244
+item2vec,"{""dim"": 128, ""neg_shift"": 5.0}",0.29193548387096774
+item2vec_hybrid,"{""alpha"": 0.25}",0.33467741935483863
+item2vec_hybrid,"{""alpha"": 0.5}",0.34919354838709676
+item2vec_hybrid,"{""alpha"": 0.75}",0.36639784946236553
