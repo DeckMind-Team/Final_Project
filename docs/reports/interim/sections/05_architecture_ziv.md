@@ -55,7 +55,7 @@ flowchart LR
 
   MLFLOW[["MLflow tracking service<br/>configured (docker-compose) —<br/>no training run logs to it yet"]]:::configured
 
-  PRIVATE[["Private, outside this pipeline:<br/>100-deck Neon test schema +<br/>364-deck SQLite audit — never<br/>exported, trained on or served"]]:::private
+  PRIVATE[["Outside this pipeline:<br/>public.ycs_2026_test_only (100 decks) +<br/>public.ycs_2025_train_candidates (364 decks) —<br/>copied to Neon 25 Dec, ahead of pending usage<br/>approval; still never exported, trained on or served"]]:::private
 
   PLANNED[["Planned, not built:<br/>auth/JWT, Redis job queue,<br/>object storage/CDN, recommendation_runs<br/>persistence, DAE/LightGCN/ranker/SHAP"]]:::planned
 
@@ -81,15 +81,23 @@ used for David's private audits of both the 2025 dataset (`docs/david/ycs_2025/`
 100-deck 2026 sample (`docs/david/phases_1_2/`), not through this pipeline. `export_decks.py`
 joins `decks` to `tournaments` on `tournament_id` and exports `decks.event_date` as-is — it
 does not compare that date against `tournaments.start_date`; the shared `tournaments` table
-held zero rows as of 19 Dec, so every exported deck so far is from the community source. The
-100-deck private Neon test schema and the 364-deck private SQLite audit are deliberately
-outside this diagram's export → training → serving path (red, dashed) — they support
-descriptive comparison and testing only, never a reported model result. `legality_service`
-checks a deck against the latest stored format list and assumes 3 copies of a card with no
-banlist entry; it does not look up a historical, date-specific list, so the current UI
-cannot promise an exported deck was legal *at a given past event*. MLflow runs as a
-configured `docker-compose` service (blue, dashed) but nothing in `ml/` logs to it yet —
-configured is not the same claim as "tracked".
+held zero rows as of 19 Dec (still zero on 25 Dec), so every exported deck so far is from the
+community source. As of 25 Dec, David copied both private sets into their own public-schema
+Neon tables — `public.ycs_2026_test_only` (100 decks) and `public.ycs_2025_train_candidates`
+(364 decks, superseding the earlier private SQLite copy) — but `export_decks.py` was not
+changed to read either one, so they remain outside this diagram's export → training → serving
+path (red, dashed), supporting descriptive comparison and testing only. The copy itself
+predates sign-off from two still-`pending_review` competition sources behind that data
+(`docs/david/phase_3/STATUS.md`), so nothing downstream should train on them yet.
+`legality_service` checks a deck against the latest stored format list and assumes 3 copies
+of a card with no banlist entry; it does not look up a historical, date-specific list, so the
+current UI cannot promise an exported deck was legal *at a given past event*. That fallback
+is why the three Maliss restrictions missing from `public.banlist_entries` since David's 15
+Dec reconciliation (`docs/david/phase_3/RULES.md`) mattered: any deck checked against the
+shared list would have silently passed a limited/forbidden card as unrestricted. Fixed 25 Dec
+with Ziv's approval — `banlist_entries` now carries 256 rows for banlist_id 1 (was 253),
+closing that gap. MLflow runs as a configured `docker-compose` service (blue, dashed) but
+nothing in `ml/` logs to it yet — configured is not the same claim as "tracked".
 
 ## 5.2 Design decisions
 

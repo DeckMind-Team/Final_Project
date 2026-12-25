@@ -54,7 +54,7 @@ flowchart LR
 
   MLFLOW[["MLflow tracking service<br/>configured (docker-compose) —<br/>no training run logs to it yet"]]:::configured
 
-  PRIVATE[["Private, outside this pipeline:<br/>100-deck Neon test schema +<br/>364-deck SQLite audit — never<br/>exported, trained on or served"]]:::private
+  PRIVATE[["Outside this pipeline:<br/>public.ycs_2026_test_only (100 decks) +<br/>public.ycs_2025_train_candidates (364 decks) —<br/>copied to Neon 25 Dec, ahead of pending usage<br/>approval; still never exported, trained on or served"]]:::private
 
   PLANNED[["Planned, not built:<br/>auth/JWT, Redis job queue,<br/>object storage/CDN, recommendation_runs<br/>persistence, DAE/LightGCN/ranker/SHAP"]]:::planned
 
@@ -76,7 +76,10 @@ flowchart LR
 *Figure A1. The system as it runs today — sources → ETL → PostgreSQL → offline
 training → backend API → web client. Dashed grey boxes are 4 Nov plan items not
 yet built; the dashed blue box is configured infrastructure not yet logging
-anything; the dashed red box is private data that never enters this pipeline.*
+anything; the dashed red box is data outside this pipeline. `banlist_entries`
+carries 256 rows for banlist_id 1 as of 25 Dec (was 253) after the three missing
+Maliss restrictions flagged in `docs/david/phase_3/RULES.md` were inserted with
+Ziv's approval.*
 
 ## Appendix B — ERD and data dictionary
 
@@ -84,13 +87,20 @@ Full ER diagram and column-by-column data dictionary for the seven shared core
 tables (`cards`, `deck_cards`, `decks`, `tournaments`, `banlists`,
 `banlist_entries`, `data_sources`): **`docs/david/database.md`** (David, delivered
 15 Dec). Inlined in full at the Phase 4 merge rather than copied here, so the
-appendix always carries his current version.
+appendix always carries his current version. A 25 Dec supplement
+(`docs/david/phase_5/dec25/SCHEMA.md`) maps the two new public tournament-copy
+tables plus David's three private schemas (28 tables/views total) for his own
+reconciliation — kept out of this shared-schema appendix per his review note,
+since neither public copy carries a foreign key back to the core `decks` table.
 
 ## Appendix C — EDA figures
 
 Six figures from David's EDA v2 (`docs/david/phase_3/`, delivered 15 Dec;
 full write-up in `FINDINGS.md`), comparing the 206-deck undated community
-sample against the 100-deck dated 2026 YCS sample.
+sample against the 100-deck dated 2026 YCS sample. C1–C6 all resolve against
+his standalone report, which numbers the same six figures differently — map by
+file at the Phase 4 merge, not by number: C1↔standalone Fig. 2, C2↔3, C3↔1,
+C4↔4, C5↔5, C6↔6.
 
 ![Prevalence of leading cards and inferred labels](../../../david/phase_3/comparison.png)
 
