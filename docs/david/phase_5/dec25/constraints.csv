@@ -1,0 +1,77 @@
+schema,table,constraint
+david_2026_research_private,audit,PRIMARY KEY (composition_id)
+david_2026_research_private,cards,PRIMARY KEY (card_id)
+david_2026_research_private,deck_cards,CHECK (((quantity >= 1) AND (quantity <= 3)))
+david_2026_research_private,deck_cards,"CHECK ((section = ANY (ARRAY['main'::text, 'extra'::text, 'side'::text])))"
+david_2026_research_private,deck_cards,FOREIGN KEY (card_id) REFERENCES david_2026_research_private.cards(card_id)
+david_2026_research_private,deck_cards,FOREIGN KEY (composition_id) REFERENCES david_2026_research_private.audit(composition_id)
+david_2026_research_private,deck_cards,"PRIMARY KEY (composition_id, section, card_id)"
+david_2026_research_private,extra_cards,PRIMARY KEY (card_id)
+david_2026_research_private,priority,CHECK ((additional_ids > 0))
+david_2026_research_private,priority,FOREIGN KEY (composition_id) REFERENCES david_2026_research_private.audit(composition_id)
+david_2026_research_private,priority,PRIMARY KEY (step)
+david_2026_research_private,priority,UNIQUE (composition_id)
+david_2026_research_private,source_files,PRIMARY KEY (filename)
+david_plan_b_20261215,banlist_entries,"CHECK ((status = ANY (ARRAY['limited'::text, 'semi_limited'::text, 'forbidden'::text])))"
+david_plan_b_20261215,banlist_entries,FOREIGN KEY (banlist_id) REFERENCES david_plan_b_20261215.banlists(banlist_id)
+david_plan_b_20261215,banlist_entries,FOREIGN KEY (card_id) REFERENCES david_plan_b_20261215.cards(card_id)
+david_plan_b_20261215,banlist_entries,"PRIMARY KEY (banlist_id, card_id)"
+david_plan_b_20261215,banlists,CHECK ((format = 'tcg'::text))
+david_plan_b_20261215,banlists,FOREIGN KEY (run_id) REFERENCES david_plan_b_20261215.ingestion_runs(run_id)
+david_plan_b_20261215,banlists,PRIMARY KEY (banlist_id)
+david_plan_b_20261215,cards,FOREIGN KEY (run_id) REFERENCES david_plan_b_20261215.ingestion_runs(run_id)
+david_plan_b_20261215,cards,PRIMARY KEY (card_id)
+david_plan_b_20261215,data_quality_issues,CHECK ((jsonb_array_length(reasons) > 0))
+david_plan_b_20261215,data_quality_issues,FOREIGN KEY (event_name) REFERENCES david_plan_b_20261215.tournaments(name)
+david_plan_b_20261215,data_quality_issues,FOREIGN KEY (run_id) REFERENCES david_plan_b_20261215.ingestion_runs(run_id)
+david_plan_b_20261215,data_quality_issues,"PRIMARY KEY (run_id, shard, source_record)"
+david_plan_b_20261215,data_sources,CHECK ((NOT external_clearance))
+david_plan_b_20261215,data_sources,PRIMARY KEY (source_id)
+david_plan_b_20261215,deck_cards,CHECK (((quantity >= 1) AND (quantity <= 3)))
+david_plan_b_20261215,deck_cards,"CHECK ((section = ANY (ARRAY['main'::text, 'extra'::text, 'side'::text])))"
+david_plan_b_20261215,deck_cards,FOREIGN KEY (card_id) REFERENCES david_plan_b_20261215.cards(card_id)
+david_plan_b_20261215,deck_cards,FOREIGN KEY (deck_id) REFERENCES david_plan_b_20261215.decks(deck_id)
+david_plan_b_20261215,deck_cards,"PRIMARY KEY (deck_id, card_id, section)"
+david_plan_b_20261215,decks,CHECK ((NOT results_verified))
+david_plan_b_20261215,decks,CHECK ((role = 'test_only'::text))
+david_plan_b_20261215,decks,"FOREIGN KEY (event_name, event_date, banlist_id) REFERENCES david_plan_b_20261215.tournaments(name, start_date, banlist_id)"
+david_plan_b_20261215,decks,FOREIGN KEY (run_id) REFERENCES david_plan_b_20261215.ingestion_runs(run_id)
+david_plan_b_20261215,decks,PRIMARY KEY (deck_id)
+david_plan_b_20261215,decks,UNIQUE (content_hash)
+david_plan_b_20261215,decks,"UNIQUE (shard, source_record)"
+david_plan_b_20261215,ingestion_runs,CHECK ((fetched = ((loaded + rejected) + reserve)))
+david_plan_b_20261215,ingestion_runs,FOREIGN KEY (source_id) REFERENCES david_plan_b_20261215.data_sources(source_id)
+david_plan_b_20261215,ingestion_runs,PRIMARY KEY (run_id)
+david_plan_b_20261215,tournaments,CHECK ((banlist_id <= start_date))
+david_plan_b_20261215,tournaments,FOREIGN KEY (banlist_id) REFERENCES david_plan_b_20261215.banlists(banlist_id)
+david_plan_b_20261215,tournaments,FOREIGN KEY (run_id) REFERENCES david_plan_b_20261215.ingestion_runs(run_id)
+david_plan_b_20261215,tournaments,PRIMARY KEY (name)
+david_plan_b_20261215,tournaments,"UNIQUE (name, start_date, banlist_id)"
+david_ycs_2025_private,banlist_entries,FOREIGN KEY (banlist_id) REFERENCES david_ycs_2025_private.banlists(banlist_id)
+david_ycs_2025_private,banlist_entries,FOREIGN KEY (card_id) REFERENCES david_ycs_2025_private.cards(card_id)
+david_ycs_2025_private,banlist_entries,"PRIMARY KEY (banlist_id, card_id)"
+david_ycs_2025_private,banlists,PRIMARY KEY (banlist_id)
+david_ycs_2025_private,cards,PRIMARY KEY (card_id)
+david_ycs_2025_private,data_quality_issues,"PRIMARY KEY (shard, record, reason)"
+david_ycs_2025_private,data_sources,PRIMARY KEY (source)
+david_ycs_2025_private,deck_cards,CHECK (((quantity >= 1) AND (quantity <= 3)))
+david_ycs_2025_private,deck_cards,FOREIGN KEY (card_id) REFERENCES david_ycs_2025_private.cards(card_id)
+david_ycs_2025_private,deck_cards,FOREIGN KEY (deck_id) REFERENCES david_ycs_2025_private.decks(deck_id)
+david_ycs_2025_private,deck_cards,"PRIMARY KEY (deck_id, section, card_id)"
+david_ycs_2025_private,decks,"FOREIGN KEY (event_name, event_date, banlist_id) REFERENCES david_ycs_2025_private.tournaments(event_name, event_date, banlist_id)"
+david_ycs_2025_private,decks,PRIMARY KEY (deck_id)
+david_ycs_2025_private,decks,UNIQUE (digest)
+david_ycs_2025_private,ingestion_runs,CHECK ((screened = (accepted + rejected)))
+david_ycs_2025_private,ingestion_runs,FOREIGN KEY (source) REFERENCES david_ycs_2025_private.data_sources(source)
+david_ycs_2025_private,official_audit_v2,FOREIGN KEY (deck_id) REFERENCES david_ycs_2025_private.decks(deck_id)
+david_ycs_2025_private,official_audit_v2,PRIMARY KEY (deck_id)
+david_ycs_2025_private,source_files,PRIMARY KEY (path)
+david_ycs_2025_private,tournaments,FOREIGN KEY (banlist_id) REFERENCES david_ycs_2025_private.banlists(banlist_id)
+david_ycs_2025_private,tournaments,PRIMARY KEY (event_name)
+david_ycs_2025_private,tournaments,"UNIQUE (event_name, event_date, banlist_id)"
+public,ycs_2025_train_candidates,CHECK (((quantity >= 1) AND (quantity <= 3)))
+public,ycs_2025_train_candidates,CHECK ((role = 'train_candidate'::text))
+public,ycs_2025_train_candidates,"PRIMARY KEY (deck_id, section, card_id)"
+public,ycs_2026_test_only,CHECK (((quantity >= 1) AND (quantity <= 3)))
+public,ycs_2026_test_only,CHECK ((role = 'test_only'::text))
+public,ycs_2026_test_only,"PRIMARY KEY (deck_id, section, card_id)"

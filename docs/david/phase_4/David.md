@@ -45,7 +45,7 @@ These are proposed measures. The prototype returns recommendations without savin
 
 ### 4.1 Two samples with different purposes
 
-On 19 December we adopted Plan B for the interim report. Model experiments use 206 undated community lists. We compare their card coverage with 100 private test lists from four North American Yu-Gi-Oh! Championship Series (YCS) events in 2026. Neither this comparison nor the difference in card pools measures model performance or change over time.
+The interim experiment on 22 December used 206 undated community lists. We compare their card coverage with 100 reserved test lists from four North American Yu-Gi-Oh! Championship Series (YCS) events in 2026. This comparison cannot measure model performance or change over time.
 
 ### Keeping the competitive sample separate
 
@@ -57,7 +57,7 @@ All 100 selected lists also occur in the broader pool of 90,807 additional decks
 
 We used a fixed revision of the Yu-Gi-Oh! Decks data set (feregrino, n.d.) and the project’s 14,683-card catalogue (YGOPRODeck, n.d.-b). The import mapped alternate artwork identifiers to canonical card IDs, checked section membership and summed copies across sections. Of 245 community lists, 29 exceeded the Extra Deck limit and 10 exceeded copy limits. These groups did not overlap. The remaining 206 passed structural checks. All lack event dates, so we cannot establish historical eligibility.
 
-We collected 364 distinct 2025 tournament lists in private SQLite. Published lists matched 68 compositions, including 53 with a supported finish. Shared use remains unapproved. Separately, code extracted the 2026 sample from 74 source files and matched all three sections to published Top 32 lists (Konami, 2026c, 2026d, 2026e, 2026f). Both cohorts stay outside training. Names and free text were excluded.
+We collected 364 distinct 2025 tournament lists from 16 events. Published evidence matched 68 compositions, including 53 supported finishes. Separately, code extracted the 2026 test sample from 74 files and matched all sections to published Top 32 lists (Konami, 2026c, 2026d, 2026e, 2026f). Neither cohort entered the reported training run.
 
 **Table 3. Competitive selection and applicable TCG rule dates in 2026**
 
@@ -73,9 +73,9 @@ Of 127 structurally valid candidates, ten lacked a full composition match and se
 
 ### 4.3 Storage and historical eligibility
 
-A separate PostgreSQL schema in Neon stores the four events and 4,281 deck, section and card combinations representing 7,225 copies. For example, Houston on 17 October links to the 28 September rules. A composite foreign key binds each deck to its event, date and rule version. Source and import records preserve the input digest, counts and 18 rejection records. The application’s shared deck tables remain unchanged (DeckMind, 2026).
+Private Neon records link the 100 test lists to four events and 4,281 section rows representing 7,225 copies. Houston on 17 October uses the 28 September rules. A composite key binds each deck to its event, date and rule version. The private sources retain the audit trail (DeckMind, 2026).
 
-Each record stores a role of test_only. Within a section, the deck and card keys identify one quantity. The summary view aggregates quantities by section. The legality view joins each list to its own rule version. Separate checks verify release dates. The source manifest and hashes allow a reviewer with private access to reproduce the selection without publishing individual lists.
+On 25 December we copied 364 candidates and 100 tests to separate tables in Neon’s public schema while source reviews were pending. The core export reads neither. Role labels alone cannot enforce access restrictions. Another 717 research lists remain private (Appendix D).
 
 ---
 
@@ -117,7 +117,7 @@ Each tagged Main card identity casts one vote for its catalogue archetype. Kewl 
 
 The 100 YCS lists form 38 connected groups at the 0.70 similarity threshold. The largest contains 18 lists. Giving groups equal weight lowers Effect Veiler prevalence from 42% to 18.11%. A few repeated strategies can therefore shape what appears popular. Report both views alongside results by event, with sample sizes for rare strategies.
 
-A player building a low-cost or unusual deck may have little use for staples from successful North American lists. Keep unfamiliar strategies visible in reporting and allow players to decline suggestions. The exports contain no budget or ownership information. They cannot establish affordability or player satisfaction.
+In the community run, none of five models recovered any of the 230 hidden occurrences absent from training (Appendix D). Unusual strategies may receive less useful suggestions. Players should be able to decline them. Without price or ownership data, we cannot assess affordability.
 
 ### Personal data and consent
 
@@ -129,7 +129,7 @@ Before a player study, document its purpose, applicable lawful basis, retention 
 
 ### Data rights and attribution
 
-The dataset credits YGOPRODeck and carries a CC BY-SA 3.0 label (feregrino, n.d.). Covered adaptations require attribution and share-alike (Creative Commons, n.d.). Third-party content needs separate review (Konami, n.d.-a). Requests sent on 15 December were unanswered on 19 December. Report aggregates only. The 20 December cutoff does not confer permission.
+The dataset carries a CC BY-SA 3.0 label (feregrino, n.d.). Covered adaptations require attribution and share-alike (Creative Commons, n.d.). Third-party material needs separate review (Konami, n.d.-a). The 20 December cutoff did not grant permission. Report aggregates only.
 
 OpenAI Codex assisted with source searches, correspondence, data extraction, validation, code, figures, drafting and consistency checks. Counts come from project exports. No synthetic tournament results are reported.
 
@@ -206,3 +206,33 @@ Raigeki appears in 86 community lists. Of those, 41 also contain Twin Twisters. 
 ![Figure 6. Co-occurrence among the 30 most prevalent YCS Main cards. Each cell gives the percentage of 100 lists containing both cards. Source: DeckMind (2026).](../phase_3/pairs_YCS.png)
 
 Ash Blossom & Joyous Spring and Mulcharmy Fuwalos appear together in 61 of the 100 competitive lists. The two heatmaps rank cards independently. Compare named cards across panels because the row and column positions differ. Frequent co-occurrence alone cannot identify the contribution of a card to tournament placement.
+
+## Appendix D. Recovery and card coverage
+
+### What did the models recover?
+
+The 22 December community run tested 112 distinct decks across five seeds. Recall weights decks equally. MeanPop measures how often recommended cards occur in training decks. Coverage measures the share of the training catalogue reached. All three metrics use the top 20 recommendations.
+
+| Model | Recall | MeanPop | Coverage |
+|---|---|---|---|
+| Co-occurrence | 35.78% | 4.44% | 30.27% |
+| Hybrid | 34.07% | 11.61% | 15.50% |
+| Archetype | 33.81% | 10.55% | 17.16% |
+| Item2Vec | 22.93% | 2.68% | 22.99% |
+| Popularity | 14.36% | 16.10% | 1.99% |
+
+Co-occurrence recovered 14 of 19 hidden staples (present in at least 30% of training decks), 226 of 433 other seen cards and none of 230 unseen cards. Pooling masks gives 240/682 (35.2%). One staple hit changes the staple rate by 5.3 points. One missing Item2Vec popularity value was excluded within its seed.
+
+Eight exploratory clusters had at least five distinct tested decks. Their average recovery rate was 30.6% versus 32.9% when pooling their masks. Decks recur across seeds and cluster labels are provisional. These gaps do not establish a causal effect.
+
+### How much does the card pool change?
+
+| Sample | Decks | Main IDs | All IDs | Slot share |
+|---|---|---|---|---|
+| 2025 candidates | 364 | 453 | 846 | 30.9% |
+| 2026 tests | 100 | 289 | 563 | 24.3% |
+| 2026 research | 717 | 1,303 | 2,161 | 19.1% |
+
+Slot share counts Main copies of cards found in at least 30% of that sample. Of 289 test Main IDs, 185 were absent from the 2025 Main pool. Across all sections, the two pools contain 1,191 distinct IDs. Research adds 1,152 for a total of 2,343. Selection and event mix differ across samples.
+
+Source. DeckMind grouped results, cluster assignments and tournament exports reviewed on 25 December 2026. Only aggregate counts are shown.

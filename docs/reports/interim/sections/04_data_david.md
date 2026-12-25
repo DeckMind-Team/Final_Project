@@ -10,11 +10,13 @@ On 15 December 2026, the shared database held 14,683 catalogue cards and 245 com
 
 The team imported card metadata from YGOPRODeck and community lists from the Hugging Face dataset maintained by feregrino. The latter displays a CC BY-SA 3.0 licence. A derived distribution would require review of attribution, changes, share-alike obligations and the upstream rights of contributors. The project source register marks these two sources approved internally. It separately lists the tournament archive, official competition lists, official restrictions and YGOResources as pending review. These distinctions matter because an endpoint for card metadata does not provide a tournament export or permission to publish a trained model (feregrino, n.d.; YGOPRODeck, n.d.; Creative Commons, n.d.).
 
-The [initial inventory](../../../david/events.csv) covered eight Advanced TCG events and up to 288 published slots before exclusions. A separate search of the Hugging Face archive yielded [364 distinct dated decks](../../../david/ycs_2025/DATA_CARD.md) from 16 events in 2025. The collection met the numerical target of 300. The [official coverage audit](../../../david/ycs_2025/EVIDENCE.md) matched 68 compositions and corroborated the reported finish for 53 of those. The 364 records remain in a private local SQLite database outside the shared pipeline.
+The [initial inventory](../../../david/events.csv) covered eight Advanced TCG events and up to 288 published slots before exclusions. A separate search of the Hugging Face archive yielded [364 distinct dated decks](../../../david/ycs_2025/DATA_CARD.md) from 16 events in 2025. The collection met the numerical target of 300. The [official coverage audit](../../../david/ycs_2025/EVIDENCE.md) matched 68 compositions and corroborated the reported finish for 53 of those. We retained the SQLite original and verified a private Neon copy on 23 December.
 
 The [archive review](../../../david/references.md) identified three additional European Top 64 events in Lille, Bologna and Paris. Including them raises the planning ceiling to 480 positions. We would need complete, permitted and valid lists for at least 62.5% of those positions to reach the minimum.
 
-On 15 December we asked Konami and YGOPRODeck about permitted uses. Neither had replied by the 19 December review. The delay exceeded the three-day contingency threshold after the 13 December handoff deadline. We adopted Plan B for the interim report. Model experiments use the Hugging Face community sample. The [100 dated 2026 YCS lists](../../../david/phases_1_2/DATA_CARD.md) remain in a separate private schema for descriptive comparison and testing only. Neither tournament collection is included in training or shared exports. No tournament performance estimate is claimed.
+The team requested clarification from Konami and YGOPRODeck on 15 December. After the three-day contingency threshold, we adopted Plan B on 19 December. The 22 December experiment used 206 undated community decks. Neither tournament cohort contributed to model fitting or evaluation.
+
+On 25 December we copied the 364 candidates and [100 test decks](../../../david/phases_1_2/DATA_CARD.md) into separate tables in Neon’s public schema while both source reviews were still pending. The standard export reads neither copy. The 2026 test set remains reserved for evaluation and excluded from tuning. Source permissions and separate access by role remain unresolved. The [data cards](../../../david/phase_5/dec25/README.md) distinguish these copies from the 717 additional research candidates and document the limits of the evidence.
 
 ## 4.3 Data model and reproducibility
 
@@ -57,6 +59,8 @@ Each tagged Main Deck identity contributed one vote for a descriptive deck label
 *Joint presence in passing decks. Each deck contributes once per pair. The diagonal gives individual deck counts.*
 
 Raigeki and Twin Twisters occurred together in 41 decks. The count combines card prevalence and strategy preferences. It cannot establish that either card makes the other more effective. Compare raw co-occurrence with normalized association and monitor recommendation popularity and catalogue coverage alongside recovery.
+
+Across the [three tournament samples](../../../david/phase_5/dec25/ANALYSIS.md), cards present in at least 30% of decks accounted for 30.9% of Main slots in the 364 candidates, 24.3% in the 100 tests and 19.1% in the 717 research lists. Of 289 distinct Main IDs in the test sample, 185 were absent from the 2025 Main pool. The research cohort adds 1,152 IDs across all sections, bringing the union to 2,343. Event mix and selection differ, so these contrasts cannot isolate a year effect.
 
 ## 4.6 Rules over time and limits of the comparison
 
