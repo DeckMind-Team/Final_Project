@@ -83,7 +83,7 @@ On 25 December we copied 364 candidates and 100 tests to separate tables in Neon
 
 We reconstructed ten rule intervals with 2,230 restrictions using archives and dated notices from DawnbrandBots (n.d.), Konami (2026a, 2026b) and Yugipedia contributors (2026). Each event uses the latest effective interval on or before play. Checks cover 40–60 Main cards, up to 15 each in Extra and Side, correct sections, combined copy limits and catalogue release dates. All 100 selected lists passed these checks. Regional exceptions remain a limitation.
 
-The shared 19 November snapshot omits three restrictions present in the 11 November reconstruction. Dormouse and White Rabbit in the Maliss series allow one copy each. White Binder is forbidden. One Columbus list contained a single copy of each limited card. No list contained White Binder. This discrepancy had no effect on sample membership, but a missing entry in the shared view can default to three copies (DeckMind, 2026).
+On 25 December the team added three missing Maliss restrictions to the shared 19 November snapshot. Dormouse and White Rabbit allow one copy each. White Binder is forbidden. A read-only comparison confirmed that all 256 card IDs, statuses and copy limits match the 11 November reconstruction. The correction did not change the selected sample. Historical checks still require event-specific rules (DeckMind, 2026).
 
 ### 4.5 Similar sizes conceal differences in card choice
 

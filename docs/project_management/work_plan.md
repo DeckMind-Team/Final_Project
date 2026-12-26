@@ -122,7 +122,7 @@ David secures a recent, dated, legally usable deck dataset, takes ownership of t
 
 - Our only deck data is the HF community sample: no event dates, a \~2017 meta, 206 legal decks. It cannot support a time-based split or a ban-list legality check.
 - No documented terms-of-use status for any source; §4 asks for copyright considerations explicitly.
-- Ban lists are a single snapshot (19 Nov 2026, 253 limited cards); history per event date is missing.
+- The shared 19 November snapshot originally held 253 restrictions. It now holds 256. Event-specific checks still use the private rule history.
 - EDA covers frequency and deck size only: no missing-value table, outlier review, correlations or imbalance analysis.
 - No written answer to "how did you handle imbalance, noise and bias" (staple-card bias is visible in the charts but not addressed).
 - No use-case narrative, KPIs, fairness or privacy text.
@@ -197,8 +197,9 @@ David secures a recent, dated, legally usable deck dataset, takes ownership of t
   - [x] Checked all 45 displayed values in §6 against the grouped results and prepared [§§5–6 review notes](../david/phase_5/dec25/REVIEW.md) on Hit@20, averaging and undated decks. Added Appendix D to David’s [Markdown](../david/phase_4/David.md), [Word](../david/phase_4/David.docx) and [11-page PDF](../david/phase_4/David.pdf) and checked layout and table consistency.
   - [ ] Check how the assembled report addresses bias and imbalance and agree on the final interpretation with Reut.
   - [ ] Check the assembled report against the source figures and resolve feedback on David’s sections by 10 Jan 2027.
+  - [x] **25 Dec — [Maliss reconciliation closed](../david/phase_3/RULES.md).** David verified all 256 IDs, statuses and copy limits in Neon after the team correction. Updated the [report package](../david/phase_4/David.pdf) and [handoff note](../david/phase_5/dec25/HANDOFF.md). The [architecture review](../david/phase_5/dec25/REVIEW.md#ziv) confirms the two copies remain outside training and flags the Appendix B count for Ziv.
 
-**Deferred data work.** The [311 remaining verification cases](../david/ycs_2025/EVIDENCE.md) depend on further official evidence. The [three missing restrictions](../david/phase_3/RULES.md) were reconfirmed on 19 Dec. Any shared correction requires separate approval. Neither task blocks the interim report.
+**Deferred data work.** The [311 remaining verification cases](../david/ycs_2025/EVIDENCE.md) depend on further official evidence. They do not block the interim report.
 
 ### Dependencies
 
