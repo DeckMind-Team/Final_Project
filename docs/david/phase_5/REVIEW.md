@@ -39,6 +39,8 @@ Before any directory-wide tracking, Ziv should review the [DVC exclusion rules](
 
 ## Rules and handoff verification
 
+**25 December follow-up.** The [new comparison](../phase_3/RULES.md) closes the three omissions recorded below. See the [updated architecture review](dec25/REVIEW.md#ziv) for the changes since this 19 December review.
+
 The read-only Neon query on 19 December returned 245 shared decks, zero shared tournaments, one shared ban list and 100 private test decks. The shared TCG snapshot dated 19 November has 253 entries. A full outer join against the 256 reconstructed entries for 11 November found just three omissions. Dormouse (32061192) and White Rabbit (69272449) are limited to one each. White Binder (95454996) is forbidden. The [September](https://www.yugioh-card.com/en/limited/list_2026-09-21/) and [October](https://www.yugioh-card.com/en/limited/list_2026-10-19/) publications agree. [Event checks](../phase_3/restrictions.csv) found two single copies in Columbus and no violations. No rule was changed. Both load_banlists.py and load_cards.py can replace existing entries. Recheck the target snapshot and obtain explicit approval before correction.
 
 Both internal packages for Ziv passed CRC, membership, SHA-256, local link, source-content and CSV header checks. The review did not transmit them. They contain the earlier appendix materials. Use the updated report and separate notes for the 19 December decision.

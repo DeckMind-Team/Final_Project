@@ -11,4 +11,8 @@ These comments are for the section owners. No source sections or models were cha
 
 ## Ziv
 
-The [architecture](../../../reports/interim/sections/05_architecture_ziv.md) predates the two public-schema copies. Keep the core export path for the reported experiment. Label the copies separately if shown, with no automatic route into training. Use 206 undated decks for the experiment, 364 candidates and 100 reserved tests for the storage update and 717 private lists for exploratory coverage. Carry the source review and access caveats into the assembled report. Retain §7’s separation of masked occurrences from deck means.
+**Verified on 25 December.** [Commit 12461eb](https://github.com/DeckMind-Team/Final_Project/commit/12461eb) updated the [architecture](../../../reports/interim/sections/05_architecture_ziv.md) and [appendices A–C](../../../reports/interim/sections/appendices_ziv.md). The diagram now places 364 candidates and 100 reserved tests outside the export, training and serving path. The reported experiment still uses 206 undated decks. The 717 private lists serve exploratory coverage only. The [three restrictions](../../phase_3/RULES.md) are reconciled in Neon and §4.6.
+
+**Appendix B correction for Ziv.** The [supplement](SCHEMA.md) covers 28 tables and four views, 32 relations in total. Appendix B currently describes 28 tables and views in total. Count distinct schema and relation pairs in [columns.csv](columns.csv). The four views are v_deck_summary and v_deck_legality in each of the two dated YCS schemas.
+
+During assembly, retain the source and access caveats and §7’s separation of masked occurrences from deck means.
