@@ -199,7 +199,11 @@ David secures a recent, dated, legally usable deck dataset, takes ownership of t
   - [ ] Check the assembled report against the source figures and resolve feedback on David’s sections by 10 Jan 2027.
   - [x] **25 Dec — [Maliss reconciliation closed](../david/phase_3/RULES.md).** David verified all 256 IDs, statuses and copy limits in Neon after the team correction. Updated the [report package](../david/phase_4/David.pdf) and [handoff note](../david/phase_5/dec25/HANDOFF.md). The [architecture review](../david/phase_5/dec25/REVIEW.md#ziv) confirms the two copies remain outside training and flags the Appendix B count for Ziv.
 
-**Deferred data work.** The [311 remaining verification cases](../david/ycs_2025/EVIDENCE.md) depend on further official evidence. They do not block the interim report.
+  - [x] **26 Dec — [access and quality checks](../david/phase_5/dec26/README.md).** All three inspected login roles can read both copies. Separate export code is disabled pending approved uses and isolated accounts. No tournament data was exported. All 1,181 local lists passed the project’s structural and provisional dated checks. No cross-pool pair reached 70% Main-ID Jaccard similarity.
+  - [x] **26 Dec — [report preparation](../david/phase_3/STATUS.md).** Updated §4 and the standalone report, verified consistency and prepared the [assembly checklist](../david/phase_5/dec26/CHECKLIST.md), [briefing and Q&A](../david/phase_5/dec26/briefing.html) and internal review bundle. Final review still depends on the assembled draft.
+  - [ ] **26 Dec — [placement evidence](../david/phase_5/dec26/EVIDENCE.md).** All 100 frozen compositions matched. Published ranks support 51 claims and elimination bands support seven more. Resolve three Columbus discrepancies and seek evidence for the other 39. The sample and database flags are unchanged.
+
+**Deferred data work.** The targeted search did not resolve the [311 remaining 2025 cases](../david/ycs_2025/EVIDENCE.md). Of 717 private research lists, 696 await comparison, five did not match and nine of 16 matching compositions still lack a verified result. These checks do not block the community-based interim report.
 
 ### Dependencies
 

@@ -18,6 +18,8 @@ The team requested clarification from Konami and YGOPRODeck on 15 December. Afte
 
 On 25 December we copied the 364 candidates and [100 test decks](../../../david/phases_1_2/DATA_CARD.md) into separate tables in Neon’s public schema while both source reviews were still pending. The standard export reads neither copy. The 2026 test set remains reserved for evaluation and excluded from tuning. Source permissions and separate access by role remain unresolved. The [data cards](../../../david/phase_5/dec25/README.md) distinguish these copies from the 717 additional research candidates and document the limits of the evidence.
 
+The [26 December follow-up](../../../david/phase_5/dec26/EVIDENCE.md) matched all 100 test compositions. Published ranks supported 51 reported finishes and elimination rounds supported seven more within a band. Three Columbus claims disagreed with the project’s band convention and 39 finishes remain unresolved. The sample and stored flags are unchanged. The [access audit](../../../david/phase_5/dec26/README.md) found that the project login can read both tables, so future experiments require separate access controls as well as source clearance.
+
 ## 4.3 Data model and reproducibility
 
 The [relational design](../../../david/database.md) separates card identity, deck membership, event context and dated restrictions. A membership record combines deck, card and section with a quantity. A card appearing in two sections contributes two rows. Copy checks sum quantities across all three sections. Recommendations operate on distinct known Main Deck identities, while rule checking and frequency by slot retain quantities.
