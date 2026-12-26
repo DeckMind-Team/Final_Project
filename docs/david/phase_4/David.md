@@ -69,7 +69,7 @@ We collected 364 distinct 2025 tournament lists from 16 events. Published eviden
 | Orlando | 7 Nov | 19 Oct | 32 | 27 | 25 |
 | Total | | | 127 | 109 | 100 |
 
-Of 127 structurally valid candidates, ten lacked a full composition match and seven failed release-date checks. One failed both. Removing both copies of a repeated list with conflicting placement bands left 109 eligible lists. We selected 25 per event and held nine in reserve. Exact placements remain unverified. Upload dates never substitute for event dates.
+Of 127 structurally valid lists, ten lacked a composition match and seven failed release checks, with one overlap. Removing both copies of a disputed list left 109. We selected 25 per event and reserved nine. All 100 compositions matched. On 26 December, 58 reported finishes had support, three conflicted with our placement bands and 39 remained unresolved. We kept the sample fixed (DeckMind, 2026).
 
 ### 4.3 Storage and historical eligibility
 
